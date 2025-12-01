@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DotlyOS Boot</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #000;
+  color: #00ff00;
+  font: 13px 'Courier New', monospace;
+  overflow: hidden;
+}
+
+#bootScreen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  z-index: 10000;
+}
+
+.boot-logo {
+  text-align: center;
+  margin: 20px 0 30px;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #00ff00;
+  animation: glow 2s infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00; }
+  50% { text-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00; }
+}
+
+#bootTerminal {
+  flex: 1;
+  background: #000;
+  border: 1px solid #00ff00;
+  padding: 15px;
+  margin-bottom: 20px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  line-height: 1.5;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.boot-line {
+  margin: 4px 0;
+  animation: typewriter 0.5s steps(50, end);
+}
+
+@keyframes typewriter {
+  from { opacity: 0; width: 0; }
+  to { opacity: 1; width: auto; }
+}
+
+.boot-cursor {
+  animation: blink 1s infinite;
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #00ff00;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.boot-info {
+  text-align: center;
+  color: #00aa00;
+  font-size: 12px;
+}
+
+.boot-key {
+  color: #ffff00;
+  font-weight: bold;
+}
+
+/* Hardware Menu */
+#hardwareMenu {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+  border: 2px solid #00ff00;
+  padding: 40px;
+}
+
+#hardwareMenu.show {
+  display: flex;
+}
+
+.hw-title {
+  font-size: 20px;
+  margin-bottom: 30px;
+  text-align: center;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+.hw-list {
+  width: 100%;
+  max-width: 400px;
+}
+
+.hw-item {
+  padding: 15px 20px;
+  margin: 8px 0;
+  border: 1px solid #00aa00;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hw-item:hover, .hw-item.selected {
+  background: #00ff00;
+  color: #000;
+  border-color: #ffff00;
+  box-shadow: 0 0 15px #00ff00;
+}
+
+.hw-item.selected {
+  font-weight: bold;
+}
+
+.hw-nav {
+  margin-top: 30px;
+  text-align: center;
+  color: #00aa00;
+  font-size: 12px;
+}
+
+/* BIOS Interface */
+#biosScreen {
+  position: fixed;
+  inset: 0;
+  background: #001a00;
+  color: #00ff00;
+  display: none;
+  flex-direction: column;
+  padding: 20px;
+  z-index: 10002;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  overflow-y: auto;
+}
+
+#biosScreen.show {
+  display: flex;
+}
+
+.bios-header {
+  border-bottom: 1px solid #00ff00;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.bios-title {
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+.bios-version {
+  color: #00aa00;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.bios-section {
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px solid #00aa00;
+}
+
+.bios-section-title {
+  font-weight: bold;
+  color: #ffff00;
+  margin-bottom: 10px;
+  text-decoration: underline;
+}
+
+.bios-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid #003300;
+}
+
+.bios-label {
+  color: #00ff00;
+}
+
+.bios-value {
+  color: #00aa00;
+  text-align: right;
+  min-width: 200px;
+}
+
+.bios-status-good {
+  color: #00ff00;
+}
+
+.bios-status-info {
+  color: #00aaff;
+}
+
+.bios-action {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #00ff00;
+}
+
+.bios-button {
+  padding: 10px 20px;
+  border: 1px solid #ffff00;
+  background: transparent;
+  color: #ffff00;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.bios-button:hover {
+  background: #ffff00;
+  color: #000;
+  box-shadow: 0 0 10px #ffff00;
+}
+
+.loading-dots {
+  display: inline-block;
+}
+
+.loading-dots::after {
+  content: '';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
+
+/* Scrollbar styling */
+#bootTerminal::-webkit-scrollbar {
+  width: 10px;
+}
+
+#bootTerminal::-webkit-scrollbar-track {
+  background: #000;
+  border: 1px solid #00aa00;
+}
+
+#bootTerminal::-webkit-scrollbar-thumb {
+  background: #00ff00;
+  border-radius: 5px;
+}
+
+#bootTerminal::-webkit-scrollbar-thumb:hover {
+  background: #00aa00;
+}
+</style>
+</head>
+<body>
+
+<div id="bootScreen">
+  <div class="boot-logo">▓▓▓ DOTLYOS BOOT ▓▓▓</div>
+  
+  <div id="bootTerminal"></div>
+  
+  <div class="boot-info">
+    Press <span class="boot-key">ESC</span> to enter terminal | Press <span class="boot-key">CTRL+C</span> to access hardware settings
+  </div>
+</div>
+
+<div id="hardwareMenu">
+  <div class="hw-title">HARDWARE SELECTION MENU</div>
+  
+  <div class="hw-list">
+    <div class="hw-item" data-index="0">
+      <strong>Hard Drive 1</strong><br>
+      <span style="font-size: 11px; color: #00aa00;">Samsung 970 EVO - 512GB</span>
+    </div>
+    <div class="hw-item" data-index="1">
+      <strong>BIOS Settings</strong><br>
+      <span style="font-size: 11px; color: #00aa00;">System Configuration</span>
+    </div>
+    <div class="hw-item" data-index="2">
+      <strong>Hard Drive 2</strong><br>
+      <span style="font-size: 11px; color: #00aa00;">WD Blue - 1TB</span>
+    </div>
+    <div class="hw-item" data-index="3">
+      <strong>Network Boot</strong><br>
+      <span style="font-size: 11px; color: #00aa00;">PXE Boot Enabled</span>
+    </div>
+  </div>
+  
+  <div class="hw-nav">
+    Use <span class="boot-key">↑</span> <span class="boot-key">↓</span> arrows to navigate | Press <span class="boot-key">ENTER</span> to select | Press <span class="boot-key">ESC</span> to cancel
+  </div>
+</div>
+
+<div id="biosScreen">
+  <div class="bios-header">
+    <div class="bios-title">AMERICAN MEGATRENDS BIOS SETUP UTILITY</div>
+    <div class="bios-version">Version 8.42 | Date: 12/01/2025</div>
+  </div>
+  
+  <div style="display: flex; gap: 20px; flex: 1;">
+    <div style="flex: 1;">
+      <div class="bios-section">
+        <div class="bios-section-title">MAIN</div>
+        <div class="bios-item">
+          <span class="bios-label">System Time:</span>
+          <span class="bios-value" id="biosTime">--:--:--</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">System Date:</span>
+          <span class="bios-value" id="biosDate">--/--/--</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">CPU Type:</span>
+          <span class="bios-value">Intel Core i7-11700K</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">CPU Speed:</span>
+          <span class="bios-value">3.6 GHz</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">Total Memory:</span>
+          <span class="bios-value">16384 MB</span>
+        </div>
+      </div>
+      
+      <div class="bios-section">
+        <div class="bios-section-title">STORAGE DEVICES</div>
+        <div class="bios-item">
+          <span class="bios-label">Primary HDD:</span>
+          <span class="bios-value bios-status-good">Samsung 970 EVO</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">Secondary HDD:</span>
+          <span class="bios-value bios-status-good">WD Blue 1TB</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">Boot Order:</span>
+          <span class="bios-value">HDD → Network</span>
+        </div>
+      </div>
+    </div>
+    
+    <div style="flex: 1;">
+      <div class="bios-section">
+        <div class="bios-section-title">HARDWARE STATUS</div>
+        <div class="bios-item">
+          <span class="bios-label">CPU Temperature:</span>
+          <span class="bios-value bios-status-good">45°C</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">System Voltage:</span>
+          <span class="bios-value bios-status-good">12.0V</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">Fan Speed:</span>
+          <span class="bios-value bios-status-good">2400 RPM</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">Power Status:</span>
+          <span class="bios-value bios-status-good">Good</span>
+        </div>
+      </div>
+      
+      <div class="bios-section">
+        <div class="bios-section-title">BOOT STATUS</div>
+        <div class="bios-item">
+          <span class="bios-label">Boot Mode:</span>
+          <span class="bios-value bios-status-info">UEFI</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">Secure Boot:</span>
+          <span class="bios-value bios-status-good">Enabled</span>
+        </div>
+        <div class="bios-item">
+          <span class="bios-label">Loading<span class="loading-dots"></span></span>
+          <span class="bios-value"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="bios-action">
+    <button class="bios-button" onclick="exitBios()">CONTINUE TO OS</button>
+    <button class="bios-button" onclick="resetBios()">RESET & REBOOT</button>
+  </div>
+</div>
+
+<script>
+let bootPhase = 'initial';
+let terminalOutput = '';
+let hardwareSelected = 1;
+
+const bootMessages = [
+  'DotlyOS Boot Manager v1.0',
+  'Copyright (c) 2025 DotlyOS Foundation',
+  '',
+  '[    0.001] System initialized',
+  '[    0.002] Detected: Intel Core i7-11700K',
+  '[    0.003] Memory: 16384 MB',
+  '[    0.004] Loading boot firmware...',
+  '[    0.156] Initializing storage devices',
+  '[    0.234] Storage Device 1: Samsung 970 EVO [512GB]',
+  '[    0.235] Storage Device 2: WD Blue [1TB]',
+  '[    0.236] BIOS Mode: UEFI',
+  '[    0.456] PCI bus enumeration complete',
+  '[    0.567] Network adapter: Realtek RTL8111',
+  '[    0.678] Audio device: Realtek ALC892',
+  '[    0.789] USB controllers initialized',
+  '[    0.890] Pre-boot environment ready',
+  '',
+  'System ready for boot device selection.',
+];
+
+function addBootLine(text, delay = 0) {
+  setTimeout(() => {
+    const terminal = document.getElementById('bootTerminal');
+    const line = document.createElement('div');
+    line.className = 'boot-line';
+    line.textContent = text;
+    terminal.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+    terminalOutput += text + '\n';
+  }, delay);
+}
+
+function startBoot() {
+  let delay = 0;
+  bootMessages.forEach((msg, idx) => {
+    addBootLine(msg, delay);
+    delay += 300;
+  });
+  
+  setTimeout(() => {
+    const terminal = document.getElementById('bootTerminal');
+    const cursor = document.createElement('div');
+    cursor.className = 'boot-line';
+    cursor.innerHTML = 'boot> <span class="boot-cursor"></span>';
+    terminal.appendChild(cursor);
+  }, delay);
+}
+
+function updateBiosTime() {
+  const now = new Date();
+  const time = now.toTimeString().split(' ')[0];
+  const date = (now.getMonth() + 1).toString().padStart(2, '0') + '/' + 
+               now.getDate().toString().padStart(2, '0') + '/' + 
+               now.getFullYear();
+  document.getElementById('biosTime').textContent = time;
+  document.getElementById('biosDate').textContent = date;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  startBoot();
+  updateBiosTime();
+  setInterval(updateBiosTime, 1000);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (bootPhase === 'initial') {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      bootPhase = 'terminal';
+      document.getElementById('bootTerminal').innerHTML += '<div class="boot-line">boot> _</div>';
+      document.getElementById('bootTerminal').scrollTop = document.getElementById('bootTerminal').scrollHeight;
+    } else if (e.key === 'Control') {
+      // Wait for next key
+      waitingForC = true;
+    } else if (e.ctrlKey && e.key === 'c') {
+      e.preventDefault();
+      bootPhase = 'hardware';
+      document.getElementById('bootScreen').style.display = 'none';
+      document.getElementById('hardwareMenu').classList.add('show');
+      hardwareSelected = 1;
+      updateHardwareSelection();
+    }
+  } else if (bootPhase === 'hardware') {
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      hardwareSelected = Math.max(0, hardwareSelected - 1);
+      updateHardwareSelection();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      hardwareSelected = Math.min(3, hardwareSelected + 1);
+      updateHardwareSelection();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      selectHardware();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      bootPhase = 'initial';
+      document.getElementById('hardwareMenu').classList.remove('show');
+      document.getElementById('bootScreen').style.display = 'flex';
+    }
+  } else if (bootPhase === 'bios') {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      exitBios();
+    }
+  }
+});
+
+function updateHardwareSelection() {
+  document.querySelectorAll('.hw-item').forEach((item, idx) => {
+    if (idx === hardwareSelected) {
+      item.classList.add('selected');
+    } else {
+      item.classList.remove('selected');
+    }
+  });
+}
+
+function selectHardware() {
+  if (hardwareSelected === 1) {
+    // BIOS Settings selected
+    bootPhase = 'bios';
+    document.getElementById('hardwareMenu').classList.remove('show');
+    document.getElementById('biosScreen').classList.add('show');
+    updateBiosTime();
+  } else {
+    alert('Booting from: ' + ['Hard Drive 1', 'BIOS Settings', 'Hard Drive 2', 'Network Boot'][hardwareSelected]);
+  }
+}
+
+function exitBios() {
+  bootPhase = 'finished';
+  document.getElementById('biosScreen').classList.remove('show');
+  // Mark boot as completed
+  localStorage.setItem('dotly_boot_completed', 'true');
+  // Redirect to setup or index
+  window.location.href = localStorage.getItem('dotly_setup_complete') ? 'index.html' : 'setup.html';
+}
+
+function resetBios() {
+  if (confirm('This will reset all settings to factory defaults. Continue?')) {
+    exitBios();
+  }
+}
+</script>
+
+</body>
+</html>

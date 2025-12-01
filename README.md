@@ -2,6 +2,54 @@
 
 A lightweight ChromeOS simulation built with HTML/CSS/JavaScript. Experience a desktop environment with windowing capabilities, app launcher, and interactive applications.
 
+## 🚀 Boot Sequence
+
+When you launch DotlyOS, you'll experience an authentic boot sequence:
+
+### Boot Terminal
+- Displays simulated boot messages and system initialization
+- Shows hardware detection, memory information, and device initialization
+- **Press ESC** to enter interactive terminal mode (optional)
+- **Press Ctrl+C** to access the hardware selection menu
+
+### Hardware Selection Menu
+After pressing Ctrl+C at the boot screen, you can:
+- Use **↑↓ Arrow Keys** to navigate through hardware options:
+  - Hard Drive 1 (Samsung 970 EVO - 512GB)
+  - **BIOS Settings** (System Configuration)
+  - Hard Drive 2 (WD Blue - 1TB)
+  - Network Boot (PXE Boot Enabled)
+- Press **Enter** to select
+- Press **Esc** to cancel and return to boot terminal
+
+### BIOS Settings
+Selecting the 2nd option (BIOS Settings) will show you:
+- **Main Information**: System time, date, CPU, memory, storage devices
+- **Hardware Status**: Temperature, voltage, fan speed, power status
+- **Boot Configuration**: Boot mode, secure boot status, and system health checks
+- **System Information**: Complete hardware and firmware details
+
+### System Boot Flow
+```
+DotlyOS Boot Sequence
+    ↓
+Boot Terminal (auto-scroll boot messages)
+    ↓
+[ESC: Optional terminal entry]  [Ctrl+C: Hardware menu]
+    ↓
+[Skip or use terminal commands]  [Or access hardware menu]
+    ↓
+Hardware Selection Menu
+    ↓
+Select BIOS Settings (2nd option)
+    ↓
+BIOS Interface Display
+    ↓
+Click "Continue to OS" or [Esc]
+    ↓
+Setup Wizard (New Users) → Lock Screen → Desktop
+```
+
 ## ✨ New Features: First-Time Setup Experience
 
 ### DotlyOS Setup Wizard
@@ -94,6 +142,14 @@ After setup, DotlyOS displays a beautiful lock screen that requires your admin p
 
 ## 🚀 Quick Keyboard Tips
 
+### Boot Sequence
+- **ESC**: Enter interactive terminal mode during boot
+- **Ctrl+C**: Open hardware selection menu
+- **↑↓ Arrow Keys**: Navigate hardware menu options
+- **Enter**: Select hardware option
+- **Esc**: Cancel hardware selection
+
+### General
 - **Enter** in Terminal: Execute commands
 - **Enter** in Todo: Add new tasks
 - **Esc** in Launcher: Close launcher

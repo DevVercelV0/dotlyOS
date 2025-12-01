@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DotlyOS ChromeOS Simulation</title>
 <script>
+// Check if boot sequence has been shown - redirect to boot if needed
+if (!localStorage.getItem('dotly_boot_completed')) {
+  window.location.href = 'boot.html';
+}
 // Check if this is a new user - redirect to setup if needed
 if (!localStorage.getItem('dotly_setup_complete')) {
   window.location.href = 'setup.html';
