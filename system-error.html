@@ -133,7 +133,7 @@ async function boot() {
   await typeText('Please insert recovery media or enter BIOS\n\n', 'warning', 30);
   
   canInsertBootdrive = true;
-  await typeText('Press F5 to insert Recovery Drive | Ctrl+Alt+B for BIOS | Any other key to restart\n', 'info', 20);
+  await typeText('Press F5 to insert Recovery Drive | R key (Chromebook) | Ctrl+Alt+B for BIOS | Any other key to restart\n', 'info', 20);
 }
 
 async function insertBootdrive() {
@@ -169,7 +169,7 @@ async function insertBootdrive() {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'F5' || e.key === 'f5') {
+  if (e.key === 'F5' || e.key === 'f5' || e.key.toLowerCase() === 'r') {
     e.preventDefault();
     insertBootdrive();
   } else if (e.key === 'Escape' || (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'b')) {
