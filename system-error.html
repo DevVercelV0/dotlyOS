@@ -95,8 +95,9 @@ async function boot() {
   await typeText('Thermal throttling: FAILED\n', 'error', 40);
   await typeText('CPU Core 0-7: OVERTEMP\n', 'error', 40);
   await typeText('\n', '', 0);
-  await typeText('No boot device found\n', 'error', 40);
-  await typeText('Unable to load operating system\n\n', 'error', 30);
+  await typeText('No BootDrive Detected\n', 'error', 40);
+  await typeText('Unable to load operating system\n', 'error', 30);
+  await typeText('Please insert recovery media or enter BIOS\n\n', 'warning', 30);
   
   await typeText('Press any key to restart or Ctrl+Alt+B for BIOS\n', 'info', 20);
   

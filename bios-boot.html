@@ -35,7 +35,7 @@ const drives=[{n:"HDD0",os:["Windows","Linux","DotlyOS"]}],boot=document.getElem
 function renderBoot(){dl.innerHTML=drives.map((d,i)=>`<li class="${col==0&&i==di?"focused":""}">${d.n}</li>`).join("");ol.innerHTML=drives[di].os.map((o,i)=>`<li class="${col==1&&i==oi?"focused":""}">${o}</li>`).join("")}
 function choose(){if(col==0){col=1;oi=0;renderBoot();return}const o=drives[di].os[oi];boot.style.display="none";if(o=="DotlyOS")document.getElementById("confirmOverlay").style.display="block";else{info.style.display="block";info.textContent=`Booting ${o}...`}}
 let confirmIndex=0;function renderConfirm(){document.getElementById("yes").classList.toggle("focused",confirmIndex==0);document.getElementById("no").classList.toggle("focused",confirmIndex==1)}
-function startTerminal(){document.getElementById("confirmOverlay").style.display="none";const t=document.getElementById("terminal");t.style.display="block";t.textContent="Booting DotlyOS...\nLoading kernel...\n";setTimeout(()=>{t.style.display="none";document.getElementById("dotlyBoot").style.display="flex";setTimeout(()=>{window.location.href="system-error.html"},5000)},2000)}
+function startTerminal(){document.getElementById("confirmOverlay").style.display="none";const t=document.getElementById("terminal");t.style.display="block";t.textContent="Booting DotlyOS...\nLoading kernel...\n";setTimeout(()=>{window.location.href="system-error.html"},2000)}
 document.addEventListener("keydown",e=>{
   const dotly=document.getElementById("dotlyBoot");
   if(dotly.style.display=="flex"){
