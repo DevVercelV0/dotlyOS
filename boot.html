@@ -1130,6 +1130,15 @@ function updateCpuDisplay() {
     tempDisplay.className = 'cpu-temp-large critical';
     throttle = 'Enabled';
     systemStatus = 'CRITICAL ERROR';
+    
+    // Trigger overheat sequence on max temp
+    if (temp >= 120) {
+      setTimeout(() => {
+        if (temp >= 120) {
+          window.location.href = 'index.html?overheat=true';
+        }
+      }, 1000);
+    }
   }
   
   statusDisplay.textContent = status;

@@ -986,6 +986,43 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* ========== CPU Overheat System ========== */
+let overheatActive = false;
+let overheatWarningCount = 0;
+
+function startCpuOverheatSequence() {
+  if (overheatActive) return;
+  overheatActive = true;
+  overheatWarningCount = 0;
+  
+  // Show spam warnings every 0.8 seconds
+  const spamInterval = setInterval(() => {
+    if (overheatWarningCount >= 6) {
+      clearInterval(spamInterval);
+      // After 5 seconds of spam, redirect to BIOS boot menu
+      setTimeout(() => {
+        window.location.href = 'bios-boot.html';
+      }, 500);
+      return;
+    }
+    
+    showWinDialog(
+      'CRITICAL SYSTEM ERROR',
+      'CPU IS TOO HOT!!!\nTHERMAL RUNAWAY DETECTED\n\nACT NOW OR SYSTEM WILL SHUTDOWN',
+      ['OK']
+    );
+    overheatWarningCount++;
+  }, 800);
+}
+
+// Check if overheat parameter is set
+window.addEventListener('load', () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('overheat') === 'true') {
+    setTimeout(() => startCpuOverheatSequence(), 500);
+  }
+});
+
 /* ========== Boot ========== */
 init();
 </script>

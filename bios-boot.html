@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BIOS Setup Utility</title>
+<style>
+body{margin:0;background:#0000aa;color:#fff;font:18px monospace}
+.title{background:#fff;color:#0000aa;text-align:center;font-weight:bold;padding:6px}
+ul{list-style:none;margin:20px 0;padding:0;border:2px solid #fff;background:#000066}
+li{padding:6px 10px}li.selected{background:#fff;color:#0000aa}
+.footer{border-top:2px solid #fff;padding-top:10px;font-size:14px}
+.info{margin-top:10px;padding:10px;border:2px solid #fff;background:#000066;white-space:pre-wrap}
+.overlay{position:fixed;inset:0;display:none;background:rgba(0,0,0,.4)}
+.popup{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#000066;color:#fff;border:3px solid #fff;padding:10px;text-align:center}
+.focused{background:#fff;color:#0000aa}
+.terminal{position:fixed;inset:0;display:none;background:#000;color:#fff;font:16px monospace;padding:20px;white-space:pre-wrap}
+.dotlyboot{position:fixed;inset:0;display:none;background:#0078d7;color:#fff;font:20px "Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+</style>
+</head>
+<body>
+<div class="title">BIOS Setup Utility</div>
+<ul id="menu"><li class="selected">System Information</li><li>Boot Options</li><li>Advanced Settings</li><li>Security</li><li>Exit</li></ul>
+<div class="footer">↑↓: Move   Enter: Select   Esc: Exit</div>
+<div id="info" class="info" style="display:none"></div>
+
+<div class="overlay" id="bootOverlay"><div class="popup"><h3>Boot Device</h3><ul id="driveList"></ul><h3>OS</h3><ul id="osList"></ul></div></div>
+<div class="overlay" id="confirmOverlay"><div class="popup"><h3>Boot DotlyOS?</h3><span id="yes" class="focused">[YES]</span> <span id="no">[NO]</span></div></div>
+<div class="terminal" id="terminal"></div>
+<div class="dotlyboot" id="dotlyBoot"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><rect x="10" y="20" width="80" height="60" rx="5" fill="#ccc" stroke="#333" stroke-width="2"/><rect x="15" y="25" width="70" height="50" rx="3" fill="#fff"/><circle cx="40" cy="45" r="4" fill="#333"/><circle cx="60" cy="45" r="4" fill="#333"/><path d="M40 60 Q50 50 60 60" stroke="#333" stroke-width="3" fill="none"/></svg><p>DotlyOS may not exist or be corrupted<br>Please connect a recovery device or enter BIOS again<br><br>FATAL<br><br>(Press Ctrl+Alt+B to re‑enter BIOS)</p></div></div>
+
+<script>
+const items=[...document.querySelectorAll("#menu li")],info=document.getElementById("info");let mi=0;
+function renderMenu(){items.forEach((li,i)=>li.classList.toggle("selected",i===mi))}
+const drives=[{n:"HDD0",os:["Windows","Linux","DotlyOS"]}],boot=document.getElementById("bootOverlay"),dl=document.getElementById("driveList"),ol=document.getElementById("osList");let di=0,oi=0,col=0;
+function renderBoot(){dl.innerHTML=drives.map((d,i)=>`<li class="${col==0&&i==di?"focused":""}">${d.n}</li>`).join("");ol.innerHTML=drives[di].os.map((o,i)=>`<li class="${col==1&&i==oi?"focused":""}">${o}</li>`).join("")}
+function choose(){if(col==0){col=1;oi=0;renderBoot();return}const o=drives[di].os[oi];boot.style.display="none";if(o=="DotlyOS")document.getElementById("confirmOverlay").style.display="block";else{info.style.display="block";info.textContent=`Booting ${o}...`}}
+let confirmIndex=0;function renderConfirm(){document.getElementById("yes").classList.toggle("focused",confirmIndex==0);document.getElementById("no").classList.toggle("focused",confirmIndex==1)}
+function startTerminal(){document.getElementById("confirmOverlay").style.display="none";const t=document.getElementById("terminal");t.style.display="block";t.textContent="Booting DotlyOS...\nLoading kernel...\n";setTimeout(()=>{t.style.display="none";document.getElementById("dotlyBoot").style.display="flex";setTimeout(()=>{window.location.href="system-error.html"},5000)},2000)}
+document.addEventListener("keydown",e=>{
+  const dotly=document.getElementById("dotlyBoot");
+  if(dotly.style.display=="flex"){
+    if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()=="b"){dotly.style.display="none"}return}
+  if(document.getElementById("terminal").style.display=="block"){if(e.key=="Escape")document.getElementById("terminal").style.display="none";return}
+  if(document.getElementById("confirmOverlay").style.display=="block"){if(e.key=="ArrowLeft")confirmIndex=0,renderConfirm();else if(e.key=="ArrowRight")confirmIndex=1,renderConfirm();else if(e.key=="Enter"){confirmIndex==0?startTerminal():document.getElementById("confirmOverlay").style.display="none"}else if(e.key=="Escape")document.getElementById("confirmOverlay").style.display="none";return}
+  if(boot.style.display=="block"){if(e.key=="Escape")boot.style.display="none";else if(e.key=="ArrowLeft")col=0,renderBoot();else if(e.key=="ArrowRight")col=1,renderBoot();else if(e.key=="ArrowUp"){col?oi=(oi-1+drives[di].os.length)%drives[di].os.length:di=(di-1+drives.length)%drives.length;renderBoot()}else if(e.key=="ArrowDown"){col?oi=(oi+1)%drives[di].os.length:di=(di+1)%drives.length;renderBoot()}else if(e.key=="Enter")choose();return}
+  if(e.key=="ArrowDown")mi=(mi+1)%items.length,renderMenu();else if(e.key=="ArrowUp")mi=(mi-1+items.length)%items.length,renderMenu();else if(e.key=="Enter"){const s=items[mi].textContent;if(s=="System Information"){info.style.display="block";info.textContent="OS:"+navigator.userAgent}else if(s=="Boot Options"){boot.style.display="block";renderBoot()}else{info.style.display="block";info.textContent="Selected: "+s}}else if(e.key=="Escape")info.style.display="none"
+});
+renderMenu();
+</script>
+</body>
+</html>
