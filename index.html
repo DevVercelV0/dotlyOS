@@ -311,6 +311,66 @@ $</div>
   </div>
 </template>
 
+<template id="tpl-about">
+  <div class="win" data-name="About DotlyOS">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">About DotlyOS</div></div>
+    <div class="content" style="padding:16px;overflow-y:auto;font-size:13px;line-height:1.6">
+      <div style="margin-bottom:16px">
+        <div style="font-size:24px;font-weight:600;color:#1a73e8;margin-bottom:8px">🚀 DotlyOS</div>
+        <div style="color:#9aa0a6;font-size:12px">Version 1.0 • December 2025</div>
+      </div>
+      
+      <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px">
+        <div style="font-weight:600;color:#cbd3db;margin-bottom:8px">About</div>
+        <div style="color:#9aa0a6">DotlyOS is a lightweight, feature-rich Chrome OS simulation built with HTML, CSS, and JavaScript. It provides a complete desktop experience with windowing capabilities, multiple applications, and a beautiful user interface.</div>
+      </div>
+      
+      <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px">
+        <div style="font-weight:600;color:#cbd3db;margin-bottom:8px">Features</div>
+        <ul style="color:#9aa0a6;margin:0;padding-left:20px">
+          <li>Beautiful glassmorphic desktop interface</li>
+          <li>Drag-and-drop windowing system</li>
+          <li>12+ built-in applications</li>
+          <li>First-time setup wizard with account creation</li>
+          <li>Lock screen with password protection</li>
+          <li>Realistic boot sequence with BIOS interface</li>
+          <li>File management with system directory</li>
+          <li>Customizable settings and wallpapers</li>
+          <li>Local data persistence via localStorage</li>
+          <li>Responsive design for all devices</li>
+        </ul>
+      </div>
+      
+      <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px">
+        <div style="font-weight:600;color:#cbd3db;margin-bottom:8px">Built With</div>
+        <div style="color:#9aa0a6">HTML5 • CSS3 • Vanilla JavaScript • Twemoji Icons • Unsplash Backgrounds</div>
+      </div>
+      
+      <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px">
+        <div style="font-weight:600;color:#cbd3db;margin-bottom:8px">Getting Started</div>
+        <ul style="color:#9aa0a6;margin:0;padding-left:20px">
+          <li><strong>Launcher</strong>: Click the grid icon (⋮) in the shelf</li>
+          <li><strong>Apps</strong>: Search or pin your favorite apps</li>
+          <li><strong>Settings</strong>: Customize wallpapers, clock, and toggles</li>
+          <li><strong>Files</strong>: Browse your /Home and /System directories</li>
+          <li><strong>Account</strong>: View account info in Settings app</li>
+        </ul>
+      </div>
+      
+      <div style="border-top:1px solid var(--border);padding-top:16px">
+        <div style="font-weight:600;color:#cbd3db;margin-bottom:8px">Tips</div>
+        <ul style="color:#9aa0a6;margin:0;padding-left:20px">
+          <li>Drag window title bars to move windows</li>
+          <li>Drag the resize handle (corner) to resize windows</li>
+          <li>Click the red button to close windows</li>
+          <li>Use Settings to logout and reset the OS</li>
+        </ul>
+      </div>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
 <script>
 /* ========== State ========== */
 const S=(()=>{const k='dotly_sim_state',d=JSON.parse(localStorage.getItem(k)||'{}');const s={
@@ -331,7 +391,8 @@ const Apps=[
   {id:'music',name:'Music Player',icon:'1f3b5',open:()=>openWin('tpl-music',renderMusic)},
   {id:'calendar',name:'Calendar',icon:'1f4c5',open:()=>openWin('tpl-calendar',renderCalendar)},
   {id:'camera',name:'Camera',icon:'1f4f7',open:()=>minimalWin('Camera')},
-  {id:'docs',name:'Docs',icon:'1f4c4',open:()=>minimalWin('Docs')}
+  {id:'docs',name:'Docs',icon:'1f4c4',open:()=>minimalWin('Docs')},
+  {id:'about',name:'About DotlyOS',icon:'1f6c0',open:()=>openWin('tpl-about')}
 ];
 
 /* ========== Boot UI ========== */
@@ -391,6 +452,13 @@ function init(){
   bindTray();
   bindLauncher();
   bindShelf();
+  // Show About DotlyOS for new users
+  if(!localStorage.getItem('dotly_seen_about')){
+    setTimeout(()=>{
+      openWin('tpl-about');
+      localStorage.setItem('dotly_seen_about','true');
+    },500);
+  }
 }
 function setWallpaper(url){desktop.style.backgroundImage=`url('${url}')`}
 function setGreeting(){
