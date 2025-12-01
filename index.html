@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DotlyOS ChromeOS Simulation</title>
+<script>
+// Check if this is a new user - redirect to setup if needed
+if (!localStorage.getItem('dotly_setup_complete')) {
+  window.location.href = 'setup.html';
+}
+</script>
 <style>
 /* --- Base --- */
 :root{
@@ -306,7 +312,8 @@ function setWallpaper(url){desktop.style.backgroundImage=`url('${url}')`}
 function setGreeting(){
   const h=new Date().getHours();
   const msg=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-  greeting.textContent=S.s.greet?`${msg}, idk`:'DotlyOS';
+  const userName = localStorage.getItem('dotly_greeting_name') || 'User';
+  greeting.textContent=S.s.greet?`${msg}, ${userName}`:'DotlyOS';
 }
 function renderClock(){
   const d=new Date();
@@ -477,6 +484,37 @@ function renderWallpapers(win){
   clockSw.classList.toggle('on',S.s.clock24); greetSw.classList.toggle('on',S.s.greet);
   clockSw.onclick=()=>{clockSw.classList.toggle('on'); S.s.clock24=clockSw.classList.contains('on'); S.save(); renderClock();};
   greetSw.onclick=()=>{greetSw.classList.toggle('on'); S.s.greet=greetSw.classList.contains('on'); S.save(); setGreeting();};
+  
+  // Add account info section
+  const accountDiv=document.createElement('div');
+  accountDiv.style.cssText='margin-top:20px;padding-top:20px;border-top:1px solid var(--border)';
+  const user=JSON.parse(localStorage.getItem('dotly_user')||'{}');
+  accountDiv.innerHTML=`
+    <div class="note">Account Information</div>
+    <div class="setting">
+      <span>Username</span>
+      <span style="color:#1a73e8">${user.username||'Unknown'}</span>
+    </div>
+    <div class="setting">
+      <span>Email</span>
+      <span style="color:#9aa0a6;font-size:12px">${user.email||'Not set'}</span>
+    </div>
+    <div class="setting">
+      <span>Full Name</span>
+      <span style="color:#cbd3db">${user.fullname||'Not set'}</span>
+    </div>
+    <button class="tool" style="width:100%;margin-top:16px;background:#ea4335;color:white" onclick="logoutUser()">Logout</button>
+  `;
+  win.querySelector('.content').appendChild(accountDiv);
+}
+
+function logoutUser(){
+  if(confirm('Are you sure you want to logout? You will need to enter your admin password to log back in.')){
+    localStorage.removeItem('dotly_setup_complete');
+    localStorage.removeItem('dotly_user');
+    localStorage.removeItem('dotly_greeting_name');
+    window.location.href='setup.html';
+  }
 }
 
 /* ========== Apps: Calculator ========== */

@@ -2,6 +2,31 @@
 
 A lightweight ChromeOS simulation built with HTML/CSS/JavaScript. Experience a desktop environment with windowing capabilities, app launcher, and interactive applications.
 
+## ✨ New Features: First-Time Setup Experience
+
+### DotlyOS Setup Wizard
+**For New Users:**
+When you launch DotlyOS for the first time, you'll be guided through a 4-step setup process:
+
+1. **Welcome Screen** - Introduction to DotlyOS features
+2. **Account Creation** - Create your DotlyOS account with:
+   - Username (3-30 characters)
+   - Email address (for recovery)
+   - Full name (optional)
+3. **Admin Password** - Secure your system with:
+   - Strong password requirements (8+ chars, uppercase, lowercase, numbers)
+   - Real-time password strength indicator
+   - Password confirmation
+4. **Confirmation** - Review your setup and enter the OS
+
+**For Returning Users:**
+Your saved credentials and settings will be remembered. Access account information in Settings > Account Information.
+
+### Account Security
+- Admin password is required for sensitive operations
+- Account information stored securely in browser localStorage
+- Logout option available in Settings to reset the OS
+
 ## ✨ Features
 
 ### Core System
@@ -32,12 +57,25 @@ A lightweight ChromeOS simulation built with HTML/CSS/JavaScript. Experience a d
 
 ## 🎮 How to Use
 
+### First Time Setup
+1. Visit the DotlyOS page in your browser
+2. You'll automatically be redirected to the setup wizard
+3. Follow the 4-step process to create your account
+4. Complete setup to enter the desktop
+
+### Using the OS
 1. **Open the Launcher**: Click the grid icon (⋮) in the shelf to view all apps
 2. **Search Apps**: Use the search bar to find apps quickly
 3. **Pin Apps**: Click "Pin" to add frequently used apps to the launcher
 4. **Open Apps**: Click "Open" or use shelf buttons to launch applications
 5. **Manage Windows**: Drag the title bar to move, use the resize handle for sizing
 6. **Close Windows**: Click the red traffic light in the window title bar
+7. **Account Settings**: Open Settings to view your account information and logout
+
+### Account Management
+- **View Account**: Settings app > Account Information section
+- **Logout**: Click the logout button to reset and return to setup
+- **Password**: Your admin password is stored securely (cannot be recovered if forgotten)
 
 ## 🚀 Quick Keyboard Tips
 
