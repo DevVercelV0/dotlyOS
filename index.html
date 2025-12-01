@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DotlyOS ChromeOS Simulation</title>
+<style>
+/* --- Base --- */
+:root{
+  --bg:#0f1115;--fg:#e6e6e6;--mut:#9aa0a6;--blue:#1a73e8;--green:#34a853;--yellow:#fbbc04;--red:#ea4335;
+  --glass:rgba(20,23,28,.6);--glass2:rgba(20,23,28,.8);--border:rgba(255,255,255,.08);--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#101318;color:var(--fg);font:14px/1.4 system-ui,Segoe UI,Tahoma,Arial}
+button{border:0;background:transparent;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+.row{display:flex;align-items:center}
+.icon{width:24px;height:24px;border-radius:6px;background:#20242c;border:1px solid var(--border);display:grid;place-items:center;overflow:hidden}
+.icon img{width:18px;height:18px}
+.badge{padding:.2rem .5rem;border-radius:999px;background:#20242c;border:1px solid var(--border);color:var(--mut);font-size:12px}
+
+/* --- Desktop --- */
+#desktop{position:fixed;inset:0;background:#0c0e12 url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat}
+#wall-fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,.65))}
+#greeting{position:absolute;top:60px;left:60px;font-size:28px;font-weight:600;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+#widgets{position:absolute;right:40px;top:40px;display:grid;gap:8px}
+.widget{min-width:180px;padding:10px 12px;border-radius:12px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--border);box-shadow:var(--shadow)}
+.widget .title{color:#cbd3db;font-size:12px;margin-bottom:6px}
+.widget .value{font-size:16px}
+
+/* --- Shelf --- */
+#shelf{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;border-radius:40px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--border);box-shadow:var(--shadow)}
+.shelf-btn{width:42px;height:42px;border-radius:21px;background:#151a23;border:1px solid var(--border);display:grid;place-items:center}
+.shelf-btn:active{transform:translateY(1px)}
+#launcherBtn .dots{width:18px;height:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+#launcherBtn .dots i{width:5px;height:5px;background:#cbd3db;border-radius:999px}
+
+/* --- Tray --- */
+#tray{position:absolute;right:18px;bottom:18px;display:flex;gap:8px;padding:8px 12px;border-radius:12px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--border);align-items:center}
+#clock{color:#cbd3db;font-weight:600}
+.tray-chip{padding:6px 10px;border-radius:10px;background:#151a23;border:1px solid var(--border);color:#cbd3db}
+#quickSettings{position:absolute;right:18px;bottom:70px;width:320px;border-radius:14px;padding:12px;background:var(--glass2);backdrop-filter:blur(12px);border:1px solid var(--border);box-shadow:var(--shadow)}
+
+/* --- Launcher --- */
+#launcher{position:absolute;left:50%;bottom:95px;transform:translateX(-50%) scale(.98);width:720px;max-width:90vw;border-radius:22px;background:var(--glass2);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow)}
+#launch-head{display:flex;gap:10px;align-items:center;padding:14px;border-bottom:1px solid var(--border)}
+#search{flex:1;padding:10px 12px;border-radius:999px;background:#151a23;border:1px solid var(--border);color:#cbd3db}
+#appgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:12px}
+.app{padding:10px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid transparent}
+.app:hover{background:#151a23;border-color:var(--border)}
+.app .label{font-size:12px;color:#cbd3db;text-align:center}
+
+/* --- Windowing --- */
+.win{position:absolute;min-width:440px;min-height:280px;max-width:80vw;max-height:80vh;top:120px;left:120px;border-radius:12px;background:#12161f;border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.win .titlebar{height:36px;background:#0f1320;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;padding:0 8px;cursor:grab}
+.titlebar .traffic{display:flex;gap:6px;margin-right:auto}
+.traffic i{width:12px;height:12px;border-radius:999px}
+i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background:var(--green)}
+.titlebar .name{font-weight:600;color:#cbd3db}
+.win .content{flex:1;background:#0f131a}
+.win .toolbar{height:36px;background:#161b25;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;padding:0 8px}
+.tool{padding:6px 10px;border-radius:8px;background:#1a1f2a;border:1px solid var(--border);color:#cbd3db}
+.resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#2a3140 0)}
+
+/* --- Files app --- */
+.files-list{padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.file{border:1px solid var(--border);border-radius:10px;background:#161b25;padding:10px}
+.file .fn{font-size:12px;color:#cbd3db;margin-top:6px}
+.file .meta{font-size:11px;color:#9aa0a6}
+
+/* --- Store app --- */
+.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px}
+.card{border:1px solid var(--border);border-radius:12px;background:#161b25;overflow:hidden}
+.card .thumb{height:110px;background:#22262f}
+.card .info{padding:10px}
+.card .title{font-weight:600}
+.card .actions{display:flex;gap:8px;margin-top:8px}
+.install{background:var(--blue);color:white;border-radius:8px;padding:6px 10px}
+.pin{background:#1a1f2a;color:#cbd3db;border-radius:8px;padding:6px 10px}
+
+/* --- Settings app --- */
+.setting{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border)}
+.switch{width:36px;height:20px;border-radius:999px;background:#20242c;border:1px solid var(--border);position:relative}
+.switch b{position:absolute;top:50%;left:2px;transform:translateY(-50%);width:16px;height:16px;border-radius:999px;background:#cbd3db;transition:.2s}
+.switch.on{background:#123765;border-color:#1a73e8}
+.switch.on b{left:18px;background:#8ec1ff}
+.wallpaper-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px}
+.wallpaper{height:70px;border-radius:8px;border:1px solid var(--border);background-size:cover;background-position:center}
+.note{color:#9aa0a6;font-size:12px;padding:10px}
+.calc-btn{flex:1;padding:10px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="desktop" aria-label="Desktop wallpaper">
+  <div id="wall-fade"></div>
+  <div id="greeting">Good evening, idk</div>
+
+  <div id="widgets">
+    <div class="widget"><div class="title">Network</div><div class="value" id="netStat">Connected</div></div>
+    <div class="widget"><div class="title">Battery</div><div class="value" id="batStat">83%</div></div>
+    <div class="widget"><div class="title">Storage</div><div class="value" id="storStat">Local offline OK</div></div>
+  </div>
+
+  <div id="shelf" role="toolbar" aria-label="Shelf">
+    <button class="shelf-btn" id="launcherBtn" title="Open launcher">
+      <div class="dots">
+        <i></i><i></i><i></i>
+        <i></i><i></i><i></i>
+        <i></i><i></i><i></i>
+      </div>
+    </button>
+    <button class="shelf-btn" data-app="chrome" title="Chrome"><div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f310.svg"></div></button>
+    <button class="shelf-btn" data-app="files" title="Files"><div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4c1.svg"></div></button>
+    <button class="shelf-btn" data-app="calc" title="Calculator"><div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f522.svg"></div></button>
+    <button class="shelf-btn" data-app="todo" title="Todo List"><div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/2705.svg"></div></button>
+    <button class="shelf-btn" data-app="store" title="App Store"><div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f6d2.svg"></div></button>
+    <button class="shelf-btn" data-app="settings" title="Settings"><div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/2699.svg"></div></button>
+  </div>
+
+  <div id="tray">
+    <span id="clock">21:53</span>
+    <span class="tray-chip">ENG</span>
+    <button class="tray-chip" id="trayBtn">▲</button>
+  </div>
+
+  <div id="quickSettings" class="hidden">
+    <div class="setting"><span>Wi‑Fi</span><div class="switch on" id="wifi"><b></b></div></div>
+    <div class="setting"><span>Bluetooth</span><div class="switch" id="bt"><b></b></div></div>
+    <div class="setting"><span>Do Not Disturb</span><div class="switch" id="dnd"><b></b></div></div>
+    <div class="setting"><span>Darkness</span><div class="switch on" id="dark"><b></b></div></div>
+    <div class="note">Quick toggles mimic ChromeOS tray. Changes are local-only.</div>
+  </div>
+
+  <div id="launcher" class="hidden" role="dialog" aria-label="Launcher">
+    <div id="launch-head">
+      <div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f310.svg"></div>
+      <input id="search" placeholder="Search apps and web..." aria-label="Search">
+      <span class="badge" id="pinHint">Pin with Store</span>
+    </div>
+    <div id="appgrid"></div>
+  </div>
+</div>
+
+<!-- Window templates -->
+<template id="tpl-chrome">
+  <div class="win" data-name="Chrome">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Chrome</div></div>
+    <div class="toolbar"><input style="flex:1" value="https://dotly.os/" aria-label="URL bar"><button class="tool" data-act="go">Go</button><button class="tool" data-act="newtab">New Tab</button></div>
+    <div class="content"><iframe title="Browser" src="about:blank" style="width:100%;height:100%;border:0;background:#0f1115"></iframe></div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-files">
+  <div class="win" data-name="Files">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Files</div></div>
+    <div class="toolbar"><button class="tool" data-act="newfile">New</button><button class="tool" data-act="import">Import</button><button class="tool" data-act="export">Export</button></div>
+    <div class="content">
+      <div class="files-list" id="filesList"></div>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-store">
+  <div class="win" data-name="App Store">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">App Store</div></div>
+    <div class="content">
+      <div class="store-grid" id="storeGrid"></div>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-settings">
+  <div class="win" data-name="Settings">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Settings</div></div>
+    <div class="content">
+      <div class="setting"><span>Clock format</span><div class="switch" id="clock24"><b></b></div></div>
+      <div class="setting"><span>Greeting style</span><div class="switch on" id="greet"><b></b></div></div>
+      <div class="note">Wallpaper</div>
+      <div class="wallpaper-grid" id="wallGrid"></div>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-calc">
+  <div class="win" data-name="Calculator" style="min-width:300px;min-height:380px">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Calculator</div></div>
+    <div class="content" style="display:flex;flex-direction:column;padding:10px;gap:8px">
+      <input id="calcDisplay" type="text" value="0" readonly style="width:100%;padding:10px;border-radius:8px;background:#151a23;border:1px solid var(--border);color:#e6e6e6;text-align:right;font-size:20px">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1">
+        <button class="tool calc-btn" data-val="7">7</button><button class="tool calc-btn" data-val="8">8</button><button class="tool calc-btn" data-val="9">9</button><button class="tool calc-btn" data-op="/">/</button>
+        <button class="tool calc-btn" data-val="4">4</button><button class="tool calc-btn" data-val="5">5</button><button class="tool calc-btn" data-val="6">6</button><button class="tool calc-btn" data-op="*">*</button>
+        <button class="tool calc-btn" data-val="1">1</button><button class="tool calc-btn" data-val="2">2</button><button class="tool calc-btn" data-val="3">3</button><button class="tool calc-btn" data-op="-">-</button>
+        <button class="tool calc-btn" data-val="0">0</button><button class="tool calc-btn" data-val=".">.</button><button class="tool calc-btn" data-eq="=">=</button><button class="tool calc-btn" data-op="+">+</button>
+      </div>
+      <button class="tool" id="calcClear" style="width:100%">Clear</button>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-terminal">
+  <div class="win" data-name="Terminal">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Terminal</div></div>
+    <div class="content" style="padding:10px;background:#0a0c10;font-family:Courier,monospace;font-size:13px;color:#00d600;line-height:1.6">
+      <div id="termOutput" style="height:100%;overflow-y:auto;white-space:pre-wrap;word-wrap:break-word">Welcome to DotlyOS Terminal v1.0
+Type 'help' for available commands.
+
+$</div>
+      <input id="termInput" type="text" placeholder="Type command..." style="width:100%;margin-top:8px;padding:8px;border-radius:6px;background:#151a23;border:1px solid var(--border);color:#00d600;font-family:Courier">
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-todo">
+  <div class="win" data-name="Todo List">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Todo List</div></div>
+    <div class="toolbar"><input id="todoInput" type="text" placeholder="Add a task..." style="flex:1;padding:6px 10px;border-radius:6px;background:#151a23;border:1px solid var(--border);color:#cbd3db"><button class="tool" id="todoAdd">Add</button></div>
+    <div class="content" style="padding:10px;overflow-y:auto">
+      <div id="todoList"></div>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-music">
+  <div class="win" data-name="Music Player">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Music Player</div></div>
+    <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px">
+      <div style="font-size:48px">🎵</div>
+      <div id="musicTitle" style="font-size:16px;font-weight:600">Now Playing: Lofi Beats</div>
+      <div id="musicTime" style="color:#9aa0a6">0:00 / 3:45</div>
+      <div style="width:80%;background:#151a23;border-radius:10px;height:6px;border:1px solid var(--border)"><div id="musicProgress" style="height:100%;background:#1a73e8;border-radius:10px;width:0%"></div></div>
+      <div style="display:flex;gap:10px">
+        <button class="tool" id="musicPrev">⏮</button>
+        <button class="tool" id="musicPlay" style="font-weight:bold">▶ Play</button>
+        <button class="tool" id="musicNext">⏭</button>
+      </div>
+      <div style="width:100%;text-align:center;color:#9aa0a6;font-size:12px">
+        <div>🎧 Ambient Focus Playlist</div>
+        <div style="margin-top:10px;color:#cbd3db">Track 1 of 10</div>
+      </div>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-calendar">
+  <div class="win" data-name="Calendar">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Calendar</div></div>
+    <div class="toolbar" style="justify-content:space-between"><button class="tool" id="calPrev">← Prev</button><div id="calMonth" style="color:#cbd3db;font-weight:600">December 2025</div><button class="tool" id="calNext">Next →</button></div>
+    <div class="content" style="padding:10px">
+      <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<script>
+/* ========== State ========== */
+const S=(()=>{const k='dotly_sim_state',d=JSON.parse(localStorage.getItem(k)||'{}');const s={
+  pinned:d.pinned||['chrome','files','store','settings'],
+  files:d.files||[],
+  wallpaper:d.wallpaper||'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop',
+  clock24:d.clock24||false, greet:d.greet??true,
+  toggles:d.toggles||{wifi:true,bt:false,dnd:false,dark:true}
+};const save=()=>localStorage.setItem(k,JSON.stringify(s));return {s,save}})();
+const Apps=[
+  {id:'chrome',name:'Chrome',icon:'1f310',open:()=>openWin('tpl-chrome')},
+  {id:'files',name:'Files',icon:'1f4c1',open:()=>openWin('tpl-files',renderFiles)},
+  {id:'store',name:'App Store',icon:'1f6d2',open:()=>openWin('tpl-store',renderStore)},
+  {id:'settings',name:'Settings',icon:'2699',open:()=>openWin('tpl-settings',renderWallpapers)},
+  {id:'calc',name:'Calculator',icon:'1f522',open:()=>openWin('tpl-calc',renderCalc)},
+  {id:'terminal',name:'Terminal',icon:'1f5a5',open:()=>openWin('tpl-terminal',renderTerminal)},
+  {id:'todo',name:'Todo List',icon:'2705',open:()=>openWin('tpl-todo',renderTodo)},
+  {id:'music',name:'Music Player',icon:'1f3b5',open:()=>openWin('tpl-music',renderMusic)},
+  {id:'calendar',name:'Calendar',icon:'1f4c5',open:()=>openWin('tpl-calendar',renderCalendar)},
+  {id:'camera',name:'Camera',icon:'1f4f7',open:()=>minimalWin('Camera')},
+  {id:'docs',name:'Docs',icon:'1f4c4',open:()=>minimalWin('Docs')}
+];
+
+/* ========== Boot UI ========== */
+const desktop=document.getElementById('desktop');
+const greeting=document.getElementById('greeting');
+const clockEl=document.getElementById('clock');
+const trayBtn=document.getElementById('trayBtn');
+const quick=document.getElementById('quickSettings');
+const launcher=document.getElementById('launcher');
+const appgrid=document.getElementById('appgrid');
+const search=document.getElementById('search');
+
+function init(){
+  setWallpaper(S.s.wallpaper);
+  setGreeting();
+  renderClock();
+  setInterval(renderClock,1000);
+  bindTray();
+  bindLauncher();
+  bindShelf();
+}
+function setWallpaper(url){desktop.style.backgroundImage=`url('${url}')`}
+function setGreeting(){
+  const h=new Date().getHours();
+  const msg=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  greeting.textContent=S.s.greet?`${msg}, idk`:'DotlyOS';
+}
+function renderClock(){
+  const d=new Date();
+  const f=S.s.clock24;
+  const h=d.getHours(),m=(''+d.getMinutes()).padStart(2,'0');
+  clockEl.textContent=f?`${(''+h).padStart(2,'0')}:${m}`:`${((h+11)%12+1)}:${m} ${h>=12?'PM':'AM'}`;
+}
+
+/* ========== Tray ========== */
+function bindTray(){
+  trayBtn.onclick=()=>quick.classList.toggle('hidden');
+  ['wifi','bt','dnd','dark'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.classList.toggle('on',S.s.toggles[id]);
+    el.onclick=()=>{
+      el.classList.toggle('on');
+      S.s.toggles[id]=el.classList.contains('on'); S.save();
+      if(id==='dark'){document.documentElement.style.colorScheme=S.s.toggles.dark?'dark':'light'}
+    };
+  });
+}
+
+/* ========== Launcher ========== */
+function bindLauncher(){
+  document.getElementById('launcherBtn').onclick=toggleLauncher;
+  search.oninput=renderAppGrid;
+  renderAppGrid();
+}
+function toggleLauncher(){launcher.classList.toggle('hidden')}
+function renderAppGrid(){
+  const q=search.value.trim().toLowerCase();
+  const list=Apps.filter(a=>!q||a.name.toLowerCase().includes(q)||a.id.includes(q) );
+  appgrid.innerHTML='';
+  list.forEach(a=>{
+    const el=document.createElement('div');el.className='app';
+    el.innerHTML=`
+      <div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${a.icon}.svg"></div>
+      <div class="label">${a.name}</div>
+      <button class="tool" data-pin="${a.id}">${S.s.pinned.includes(a.id)?'Pinned':'Pin'}</button>
+      <button class="tool" data-open="${a.id}">Open</button>`;
+    el.querySelector('[data-open]').onclick=()=>{toggleLauncher();a.open();}
+    el.querySelector('[data-pin]').onclick=e=>{
+      const id=e.target.getAttribute('data-pin');
+      if(S.s.pinned.includes(id)) S.s.pinned=S.s.pinned.filter(x=>x!==id); else S.s.pinned.push(id);
+      S.save(); renderAppGrid();
+    };
+    appgrid.appendChild(el);
+  });
+}
+
+/* ========== Shelf buttons open apps ========== */
+function bindShelf(){
+  document.querySelectorAll('[data-app]').forEach(b=>{
+    b.onclick=()=>Apps.find(x=>x.id===b.dataset.app)?.open();
+  });
+}
+
+/* ========== Window manager ========== */
+function openWin(tplId,after){
+  const tpl=document.getElementById(tplId);
+  const node=tpl.content.firstElementChild.cloneNode(true);
+  desktop.appendChild(node);
+  enableDrag(node);
+  enableResize(node);
+  if(after) after(node);
+  node.querySelectorAll('.traffic i').forEach((dot,idx)=>dot.onclick=()=>{ // red close, yellow minimize, green toggle size
+    if(idx===0) node.remove();
+    if(idx===1) node.style.display='none', setTimeout(()=>node.style.display='',300);
+    if(idx===2){node.style.width=node.style.width?'': '80vw'; node.style.height=node.style.height?'':'70vh';}
+  });
+  return node;
+}
+function minimalWin(name){
+  const w=openWin('tpl-chrome');
+  w.querySelector('.name').textContent=name;
+  w.querySelector('.toolbar').remove();
+  w.querySelector('iframe').remove();
+  w.querySelector('.content').innerHTML=`<div style="display:grid;place-items:center;height:100%;color:#9aa0a6">${name} is a placeholder app.</div>`;
+}
+function enableDrag(win){
+  let dx=0,dy=0,drag=false;
+  const bar=win.querySelector('.titlebar');
+  bar.onmousedown=e=>{drag=true;dx=e.clientX-win.offsetLeft;dy=e.clientY-win.offsetTop;bar.style.cursor='grabbing'}
+  document.onmousemove=e=>{
+    if(!drag) return;
+    win.style.left=Math.max(20,Math.min(window.innerWidth-100,e.clientX-dx))+'px';
+    win.style.top=Math.max(20,Math.min(window.innerHeight-100,e.clientY-dy))+'px';
+  };
+  document.onmouseup=()=>{drag=false;bar.style.cursor='grab'};
+}
+function enableResize(win){
+  const r=win.querySelector('.resize'); let rs=false,sx=0,sy=0,w0=0,h0=0;
+  r.onmousedown=e=>{rs=true;sx=e.clientX;sy=e.clientY;w0=win.offsetWidth;h0=win.offsetHeight};
+  document.addEventListener('mousemove',e=>{
+    if(!rs) return; win.style.width=(w0+(e.clientX-sx))+'px'; win.style.height=(h0+(e.clientY-sy))+'px';
+  });
+  document.addEventListener('mouseup',()=>rs=false);
+}
+
+/* ========== Apps: Files ========== */
+function renderFiles(win){
+  const list=win.querySelector('#filesList');
+  const draw=()=>{list.innerHTML=''; (S.s.files.length?S.s.files:[{name:'README.txt',size:42,ts:Date.now()}]).forEach((f,i)=>{
+    const el=document.createElement('div'); el.className='file';
+    el.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4c4.svg"></div>
+                  <div class="fn">${f.name}</div><div class="meta">${f.size} KB</div>
+                  <button class="tool" data-del="${i}">Delete</button>`;
+    el.querySelector('[data-del]').onclick=()=>{S.s.files.splice(i,1);S.save();draw();};
+    el.onclick=e=>{
+      if(e.target.dataset.del) return;
+      editFile(i);
+    };
+    list.appendChild(el);
+  })};
+  draw();
+  win.querySelector('[data-act="newfile"]').onclick=()=>{const n='note_'+Math.random().toString(36).slice(2)+'.txt';S.s.files.push({name:n,size:1,ts:Date.now(),body:''});S.save();draw();}
+  win.querySelector('[data-act="import"]').onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.onchange=()=>{const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{S.s.files.push({name:f.name,size:Math.ceil(r.result.length/1024),ts:Date.now(),body:r.result});S.save();draw();}; r.readAsText(f)}; inp.click();}
+  win.querySelector('[data-act="export"]').onclick=()=>{if(!S.s.files.length) return; const blob=new Blob([S.s.files.map(f=>`--- ${f.name} ---\n${f.body||''}\n`).join('\n')],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='files_export.txt'; a.click();}
+  function editFile(idx){
+    const f=S.s.files[idx];
+    const w=openWin('tpl-chrome'); w.querySelector('.name').textContent=f?.name||'Document';
+    w.querySelector('.toolbar').innerHTML='<span class="tool">Plain text</span><button class="tool" id="saveDoc">Save</button>';
+    const ta=document.createElement('textarea'); ta.style.cssText='width:100%;height:100%;background:#0f1115;color:#e6e6e6;border:0;padding:10px;font:14px Tahoma,system-ui';
+    ta.value=f?.body||''; w.querySelector('.content').innerHTML=''; w.querySelector('.content').appendChild(ta);
+    w.querySelector('#saveDoc').onclick=()=>{S.s.files[idx].body=ta.value;S.s.files[idx].size=Math.ceil((ta.value.length||1)/1024);S.save();};
+  }
+}
+
+/* ========== Apps: Store ========== */
+function renderStore(win){
+  const grid=win.querySelector('#storeGrid');
+  const catalog=[
+    {id:'notepad',title:'Notepad+',desc:'Compact editor with Tahoma vibes',thumb:'#2b3040'},
+    {id:'paint',title:'Pixel Paint',desc:'Retro pixel art canvas',thumb:'#293040'},
+    {id:'music',title:'Lofi Player',desc:'Ambient focus sounds',thumb:'#253043'}
+  ];
+  grid.innerHTML='';
+  catalog.forEach(app=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="thumb" style="background:${app.thumb}"></div>
+      <div class="info"><div class="title">${app.title}</div><div class="desc">${app.desc}</div>
+      <div class="actions"><button class="install">Install</button><button class="pin" data-pin="${app.id}">Pin</button></div></div>`;
+    c.querySelector('.pin').onclick=()=>{if(!S.s.pinned.includes(app.id)){S.s.pinned.push(app.id);S.save();alert('Pinned to launcher');}};
+    c.querySelector('.install').onclick=()=>{alert('Install simulation complete');};
+    grid.appendChild(c);
+  });
+}
+
+/* ========== Apps: Settings (wallpapers, toggles) ========== */
+function renderWallpapers(win){
+  const grid=win.querySelector('#wallGrid');
+  const walls=[
+    'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?q=80&w=1920&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1527153907022-465ee4752fd6?q=80&w=1920&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1920&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1519682577862-22b62b24e993?q=80&w=1920&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1920&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1920&auto=format&fit=crop'
+  ];
+  grid.innerHTML='';
+  walls.forEach(w=>{
+    const el=document.createElement('div'); el.className='wallpaper'; el.style.backgroundImage=`url('${w}')`; el.onclick=()=>{S.s.wallpaper=w;S.save();setWallpaper(w)};
+    grid.appendChild(el);
+  });
+  const clockSw=win.querySelector('#clock24'), greetSw=win.querySelector('#greet');
+  clockSw.classList.toggle('on',S.s.clock24); greetSw.classList.toggle('on',S.s.greet);
+  clockSw.onclick=()=>{clockSw.classList.toggle('on'); S.s.clock24=clockSw.classList.contains('on'); S.save(); renderClock();};
+  greetSw.onclick=()=>{greetSw.classList.toggle('on'); S.s.greet=greetSw.classList.contains('on'); S.save(); setGreeting();};
+}
+
+/* ========== Apps: Calculator ========== */
+function renderCalc(win){
+  let display='0',operator=null,prev=null,current='';
+  const dispEl=win.querySelector('#calcDisplay');
+  const updateDisplay=()=>dispEl.value=display;
+  
+  win.querySelectorAll('[data-val]').forEach(btn=>{
+    btn.onclick=()=>{
+      if(display==='0') display=''; current+=btn.dataset.val;
+      display=current; updateDisplay();
+    }
+  });
+  
+  win.querySelectorAll('[data-op]').forEach(btn=>{
+    btn.onclick=()=>{
+      if(operator && current) display=String(eval(prev+operator+current));
+      prev=current||display; operator=btn.dataset.op; current=''; updateDisplay();
+    }
+  });
+  
+  win.querySelector('[data-eq]').onclick=()=>{
+    if(operator && current) display=String(eval(prev+operator+current));
+    operator=null; prev=null; current=''; updateDisplay();
+  };
+  
+  win.querySelector('#calcClear').onclick=()=>{
+    display='0'; operator=null; prev=null; current=''; updateDisplay();
+  };
+}
+
+/* ========== Apps: Terminal ========== */
+function renderTerminal(win){
+  const output=win.querySelector('#termOutput');
+  const input=win.querySelector('#termInput');
+  const commands={
+    'help':'Available commands: help, date, whoami, echo, calc, weather, about, clear',
+    'date':new Date().toLocaleString(),
+    'whoami':'user@dotlyos',
+    'about':'DotlyOS v1.0 - A lightweight ChromeOS simulation',
+    'weather':'Weather: 72°F, Sunny ☀️'
+  };
+  
+  input.onkeypress=e=>{
+    if(e.key!=='Enter') return;
+    const cmd=input.value.trim().toLowerCase();
+    if(!cmd) return;
+    output.textContent+=`\n$ ${input.value}`;
+    const result=commands[cmd]||`command not found: ${cmd}`;
+    output.textContent+=`\n${result}`;
+    output.textContent+='\n\n$';
+    output.parentElement.scrollTop=output.parentElement.scrollHeight;
+    input.value='';
+  };
+}
+
+/* ========== Apps: Todo List ========== */
+function renderTodo(win){
+  const list=win.querySelector('#todoList');
+  const input=win.querySelector('#todoInput');
+  if(!S.s.todos) S.s.todos=[];
+  
+  const render=()=>{
+    list.innerHTML='';
+    S.s.todos.forEach((t,i)=>{
+      const el=document.createElement('div');
+      el.style.cssText='padding:8px;border-radius:6px;background:#151a23;border:1px solid var(--border);margin-bottom:6px;display:flex;gap:8px;align-items:center';
+      el.innerHTML=`<input type="checkbox" ${t.done?'checked':''}><span style="flex:1;${t.done?'text-decoration:line-through;color:#9aa0a6':'color:#cbd3db'}">${t.text}</span><button class="tool" style="padding:4px 8px;font-size:11px">Delete</button>`;
+      el.querySelector('input').onchange=()=>{t.done=!t.done;S.save();render();};
+      el.querySelector('button').onclick=()=>{S.s.todos.splice(i,1);S.save();render();};
+      list.appendChild(el);
+    });
+  };
+  
+  win.querySelector('#todoAdd').onclick=()=>{
+    const text=input.value.trim();
+    if(text) {S.s.todos.push({text,done:false});S.save();input.value='';render();}
+  };
+  input.onkeypress=e=>{if(e.key==='Enter') win.querySelector('#todoAdd').click();};
+  render();
+}
+
+/* ========== Apps: Music Player ========== */
+function renderMusic(win){
+  let isPlaying=false;
+  let progress=0;
+  const playBtn=win.querySelector('#musicPlay');
+  const progressEl=win.querySelector('#musicProgress');
+  const timeEl=win.querySelector('#musicTime');
+  const playlist=['Lofi Beats','Chill Vibes','Night Study','Coffee Shop','Focus Zone'];
+  let currentTrack=0;
+  
+  const updateTrack=()=>{
+    win.querySelector('#musicTitle').textContent=`Now Playing: ${playlist[currentTrack]}`;
+  };
+  
+  const updateProgress=()=>{
+    if(isPlaying) progress=(progress+0.5)%100;
+    progressEl.style.width=progress+'%';
+    const sec=Math.floor(progress/100*225);
+    const min=Math.floor(sec/60);
+    timeEl.textContent=`${min}:${(sec%60).toString().padStart(2,'0')} / 3:45`;
+  };
+  
+  playBtn.onclick=()=>{
+    isPlaying=!isPlaying;
+    playBtn.textContent=isPlaying?'⏸ Pause':'▶ Play';
+  };
+  
+  win.querySelector('#musicNext').onclick=()=>{
+    currentTrack=(currentTrack+1)%playlist.length;
+    progress=0; updateTrack(); updateProgress();
+  };
+  
+  win.querySelector('#musicPrev').onclick=()=>{
+    currentTrack=(currentTrack-1+playlist.length)%playlist.length;
+    progress=0; updateTrack(); updateProgress();
+  };
+  
+  setInterval(updateProgress,100);
+}
+
+/* ========== Apps: Calendar ========== */
+function renderCalendar(win){
+  let date=new Date();
+  
+  const render=()=>{
+    const grid=win.querySelector('#calGrid');
+    const month=win.querySelector('#calMonth');
+    const y=date.getFullYear(), m=date.getMonth();
+    month.textContent=date.toLocaleString('en-US',{month:'long',year:'numeric'});
+    
+    const first=new Date(y,m,1);
+    const last=new Date(y,m+1,0);
+    const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    
+    grid.innerHTML='';
+    days.forEach(d=>{
+      const h=document.createElement('div');h.textContent=d;h.style.cssText='text-align:center;color:#9aa0a6;padding:4px;font-weight:600';
+      grid.appendChild(h);
+    });
+    
+    for(let i=0;i<first.getDay();i++){
+      const e=document.createElement('div');grid.appendChild(e);
+    }
+    
+    for(let i=1;i<=last.getDate();i++){
+      const d=document.createElement('div');
+      d.textContent=i;
+      d.style.cssText='text-align:center;padding:6px;border-radius:6px;background:#151a23;border:1px solid var(--border);cursor:pointer;color:#cbd3db';
+      const today=new Date();
+      if(i===today.getDate()&&m===today.getMonth()&&y===today.getFullYear()){
+        d.style.background='#1a73e8';d.style.borderColor='#1a73e8';d.style.color='white';
+      }
+      d.onmouseover=()=>d.style.background='#1a1f2a';
+      d.onmouseout=()=>d.style.background=(i===today.getDate()&&m===today.getMonth()&&y===today.getFullYear()?'#1a73e8':'#151a23');
+      grid.appendChild(d);
+    }
+  };
+  
+  win.querySelector('#calPrev').onclick=()=>{date.setMonth(date.getMonth()-1);render();};
+  win.querySelector('#calNext').onclick=()=>{date.setMonth(date.getMonth()+1);render();};
+  render();
+}
+
+/* ========== Browser content actions ========== */
+document.addEventListener('click',e=>{
+  const act=e.target.dataset?.act;
+  if(!act) return;
+  const win=e.target.closest('.win');
+  if(act==='go'){
+    const url=win.querySelector('.toolbar input').value;
+    const iframe=win.querySelector('iframe'); iframe.src=url||'about:blank';
+  }
+  if(act==='newtab'){
+    const w=openWin('tpl-chrome'); w.querySelector('iframe').src='about:blank';
+  }
+});
+
+/* ========== Boot ========== */
+init();
+</script>
+</body>
+</html>
