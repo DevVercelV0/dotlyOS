@@ -282,6 +282,112 @@ html, body {
 #bootTerminal::-webkit-scrollbar-thumb:hover {
   background: #00aa00;
 }
+
+/* Recovery Tools (Blue Screen Style) */
+#recoveryTools {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0000aa 0%, #000055 100%);
+  color: #ffff55;
+  display: none;
+  flex-direction: column;
+  padding: 40px;
+  z-index: 10003;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-y: auto;
+}
+
+#recoveryTools.show {
+  display: flex;
+}
+
+.recovery-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.recovery-section {
+  margin-bottom: 25px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border: 1px solid #ffff55;
+}
+
+.recovery-section-title {
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.recovery-item {
+  margin: 10px 0;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  padding-left: 10px;
+}
+
+.recovery-item:hover {
+  background: rgba(255, 255, 85, 0.1);
+  border-left-color: #ffff55;
+  color: #ffffff;
+}
+
+.recovery-item.selected {
+  background: rgba(255, 255, 85, 0.2);
+  border-left-color: #ffffff;
+}
+
+.recovery-shortcut {
+  color: #00ff00;
+  font-weight: bold;
+  margin-left: 20px;
+}
+
+.recovery-description {
+  font-size: 12px;
+  color: #cccccc;
+  margin: 3px 0 0 0;
+}
+
+.recovery-footer {
+  position: fixed;
+  bottom: 20px;
+  left: 40px;
+  right: 40px;
+  border-top: 1px solid #ffff55;
+  padding-top: 15px;
+  font-size: 12px;
+  color: #cccccc;
+}
+
+.recovery-button {
+  display: inline-block;
+  background: #000055;
+  color: #ffff55;
+  border: 2px solid #ffff55;
+  padding: 8px 15px;
+  margin: 10px 5px 10px 0;
+  cursor: pointer;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.recovery-button:hover {
+  background: #ffff55;
+  color: #0000aa;
+}
+
+.recovery-button:active {
+  transform: translateY(1px);
+}
 </style>
 </head>
 <body>
@@ -292,7 +398,7 @@ html, body {
   <div id="bootTerminal"></div>
   
   <div class="boot-info">
-    Press <span class="boot-key">ESC</span> to enter terminal | Press <span class="boot-key">CTRL+C</span> to access hardware settings
+    Press <span class="boot-key">ESC</span> to enter terminal | Press <span class="boot-key">CTRL+C</span> to access hardware settings | Press <span class="boot-key">CTRL+ALT+C</span> for recovery tools
   </div>
 </div>
 
@@ -412,8 +518,61 @@ html, body {
   </div>
   
   <div class="bios-action">
-    <button class="bios-button" onclick="exitBios()">CONTINUE TO OS</button>
+  <button class="bios-button" onclick="exitBios()">CONTINUE TO OS</button>
     <button class="bios-button" onclick="resetBios()">RESET & REBOOT</button>
+  </div>
+</div>
+
+<div id="recoveryTools">
+  <div class="recovery-title">▌▌ DOTLYOS RECOVERY TOOLS ▌▌</div>
+  
+  <div class="recovery-section">
+    <div class="recovery-section-title">SYSTEM RECOVERY & REPAIR</div>
+    <div class="recovery-item" onclick="selectRecoveryTool(0)">
+      <div><span class="recovery-shortcut">[1]</span> Startup Repair</div>
+      <div class="recovery-description">Automatically fixes common startup problems</div>
+    </div>
+    <div class="recovery-item" onclick="selectRecoveryTool(1)">
+      <div><span class="recovery-shortcut">[2]</span> System Restore</div>
+      <div class="recovery-description">Restore system to a previous working state</div>
+    </div>
+    <div class="recovery-item" onclick="selectRecoveryTool(2)">
+      <div><span class="recovery-shortcut">[3]</span> Check Disk & Repair</div>
+      <div class="recovery-description">Scan and repair disk errors (chkdsk)</div>
+    </div>
+    <div class="recovery-item" onclick="selectRecoveryTool(3)">
+      <div><span class="recovery-shortcut">[4]</span> Reset OS</div>
+      <div class="recovery-description">Completely reset DotlyOS to factory defaults</div>
+    </div>
+  </div>
+  
+  <div class="recovery-section">
+    <div class="recovery-section-title">ADVANCED OPTIONS</div>
+    <div class="recovery-item" onclick="selectRecoveryTool(4)">
+      <div><span class="recovery-shortcut">[5]</span> Safe Mode</div>
+      <div class="recovery-description">Boot with minimal drivers and services</div>
+    </div>
+    <div class="recovery-item" onclick="selectRecoveryTool(5)">
+      <div><span class="recovery-shortcut">[6]</span> Command Prompt</div>
+      <div class="recovery-description">Open advanced command-line interface</div>
+    </div>
+    <div class="recovery-item" onclick="selectRecoveryTool(6)">
+      <div><span class="recovery-shortcut">[7]</span> Clear LocalStorage</div>
+      <div class="recovery-description">Clear all saved data and settings</div>
+    </div>
+    <div class="recovery-item" onclick="selectRecoveryTool(7)">
+      <div><span class="recovery-shortcut">[8]</span> Verify File System</div>
+      <div class="recovery-description">Check integrity of system files</div>
+    </div>
+  </div>
+  
+  <div style="margin-top: auto; padding-top: 20px;">
+    <button class="recovery-button" onclick="executeRecoveryTool()">Execute Selected Tool</button>
+    <button class="recovery-button" onclick="exitRecovery()">Cancel (ESC)</button>
+  </div>
+  
+  <div class="recovery-footer">
+    DotlyOS Recovery Tools v1.0 | Press ESC to exit | Use arrow keys to navigate | Press ENTER to select
   </div>
 </div>
 
@@ -421,6 +580,7 @@ html, body {
 let bootPhase = 'initial';
 let terminalOutput = '';
 let hardwareSelected = 1;
+let recoveryToolSelected = 0;
 
 const bootMessages = [
   'DotlyOS Boot Manager v1.0',
@@ -494,9 +654,13 @@ document.addEventListener('keydown', (e) => {
       bootPhase = 'terminal';
       document.getElementById('bootTerminal').innerHTML += '<div class="boot-line">boot> _</div>';
       document.getElementById('bootTerminal').scrollTop = document.getElementById('bootTerminal').scrollHeight;
-    } else if (e.key === 'Control') {
-      // Wait for next key
-      waitingForC = true;
+    } else if (e.ctrlKey && e.altKey && e.key === 'c') {
+      e.preventDefault();
+      bootPhase = 'recovery';
+      document.getElementById('bootScreen').style.display = 'none';
+      document.getElementById('recoveryTools').classList.add('show');
+      recoveryToolSelected = 0;
+      updateRecoverySelection();
     } else if (e.ctrlKey && e.key === 'c') {
       e.preventDefault();
       bootPhase = 'hardware';
@@ -522,6 +686,22 @@ document.addEventListener('keydown', (e) => {
       bootPhase = 'initial';
       document.getElementById('hardwareMenu').classList.remove('show');
       document.getElementById('bootScreen').style.display = 'flex';
+    }
+  } else if (bootPhase === 'recovery') {
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      recoveryToolSelected = Math.max(0, recoveryToolSelected - 1);
+      updateRecoverySelection();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      recoveryToolSelected = Math.min(7, recoveryToolSelected + 1);
+      updateRecoverySelection();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      executeRecoveryTool();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      exitRecovery();
     }
   } else if (bootPhase === 'bios') {
     if (e.key === 'Escape') {
@@ -567,6 +747,61 @@ function resetBios() {
     exitBios();
   }
 }
+
+function updateRecoverySelection() {
+  document.querySelectorAll('.recovery-item').forEach((item, idx) => {
+    if (idx === recoveryToolSelected) {
+      item.classList.add('selected');
+    } else {
+      item.classList.remove('selected');
+    }
+  });
+}
+
+function selectRecoveryTool(index) {
+  recoveryToolSelected = index;
+  updateRecoverySelection();
+}
+
+function executeRecoveryTool() {
+  const tools = [
+    'Startup Repair',
+    'System Restore',
+    'Check Disk & Repair',
+    'Reset OS',
+    'Safe Mode',
+    'Command Prompt',
+    'Clear LocalStorage',
+    'Verify File System'
+  ];
+  
+  const selectedTool = tools[recoveryToolSelected];
+  
+  if (recoveryToolSelected === 3) {
+    // Reset OS
+    if (confirm('WARNING: This will completely reset DotlyOS to factory defaults.\nAll accounts, files, and settings will be erased.\n\nContinue?')) {
+      localStorage.clear();
+      location.reload();
+    }
+  } else if (recoveryToolSelected === 6) {
+    // Clear LocalStorage
+    if (confirm('Clear all saved data and settings?')) {
+      localStorage.clear();
+      alert('All data cleared. Rebooting...');
+      location.reload();
+    }
+  } else {
+    alert(`Executing: ${selectedTool}\n\nThis is a simulation. The tool would perform maintenance on a real system.`);
+    exitRecovery();
+  }
+}
+
+function exitRecovery() {
+  bootPhase = 'initial';
+  document.getElementById('recoveryTools').classList.remove('show');
+  document.getElementById('bootScreen').style.display = 'flex';
+}
+
 </script>
 
 </body>
