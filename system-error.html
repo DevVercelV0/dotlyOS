@@ -42,6 +42,11 @@ body{
 }
 
 .spacer{flex:1}
+
+.prompt{
+  margin-top:20px;
+  color:#55ddff;
+}
 </style>
 </head>
 <body>
@@ -52,6 +57,8 @@ body{
 <script>
 let text = '';
 const terminal = document.getElementById('terminal');
+let bootdriveInserted = false;
+let canInsertBootdrive = false;
 
 function typeText(str, className = '', delay = 50) {
   return new Promise(resolve => {
@@ -59,8 +66,7 @@ function typeText(str, className = '', delay = 50) {
     const type = () => {
       if (i < str.length) {
         text += str[i];
-        terminal.innerHTML = `<div class="${className}">${escapeHtml(text)}<span class="cursor"></span></div>`;
-        terminal.scrollTop = terminal.scrollHeight;
+        updateDisplay();
         i++;
         setTimeout(type, delay);
       } else {
@@ -69,6 +75,33 @@ function typeText(str, className = '', delay = 50) {
     };
     type();
   });
+}
+
+function updateDisplay() {
+  const lines = text.split('\n');
+  let html = '';
+  
+  lines.forEach((line, idx) => {
+    let className = '';
+    if (line.includes('ERROR') || line.includes('CRITICAL') || line.includes('FAILED') || line.includes('No BootDrive')) {
+      className = 'error';
+    } else if (line.includes('WARNING') || line.includes('warning')) {
+      className = 'warning';
+    } else if (line.includes('Success') || line.includes('Reading')) {
+      className = 'success';
+    } else if (line.match(/^\[|DotlyOS|Recovery/)) {
+      className = 'info';
+    }
+    
+    if (idx === lines.length - 1) {
+      html += `<div class="${className}">${escapeHtml(line)}<span class="cursor"></span></div>`;
+    } else {
+      html += `<div class="${className}">${escapeHtml(line)}</div>`;
+    }
+  });
+  
+  terminal.innerHTML = html;
+  terminal.scrollTop = terminal.scrollHeight;
 }
 
 function escapeHtml(text) {
@@ -99,15 +132,58 @@ async function boot() {
   await typeText('Unable to load operating system\n', 'error', 30);
   await typeText('Please insert recovery media or enter BIOS\n\n', 'warning', 30);
   
-  await typeText('Press any key to restart or Ctrl+Alt+B for BIOS\n', 'info', 20);
-  
-  document.addEventListener('keydown', () => {
-    location.href = 'boot.html';
-  });
+  canInsertBootdrive = true;
+  await typeText('Press F5 to insert Recovery Drive | Ctrl+Alt+B for BIOS | Any other key to restart\n', 'info', 20);
 }
+
+async function insertBootdrive() {
+  if (!canInsertBootdrive) return;
+  
+  text += '\n\n--- Recovery Drive Inserted ---\n';
+  updateDisplay();
+  
+  await typeText('Reading recovery drive...\n', 'info', 40);
+  await new Promise(r => setTimeout(r, 600));
+  
+  await typeText('Found DotlyOS Recovery Image v1.0\n', 'success', 40);
+  await typeText('Verifying integrity... ', 'success', 40);
+  await new Promise(r => setTimeout(r, 300));
+  await typeText('OK\n', 'success', 20);
+  
+  await typeText('Loading recovery environment...\n', 'success', 40);
+  await new Promise(r => setTimeout(r, 800));
+  
+  await typeText('Booting to DotlyOS Setup...\n\n', 'success', 40);
+  await new Promise(r => setTimeout(r, 1000));
+  
+  // Redirect to setup with fresh install flag
+  localStorage.removeItem('dotly_setup_complete');
+  localStorage.removeItem('dotly_user');
+  localStorage.removeItem('dotly_boot_completed');
+  localStorage.removeItem('dotly_seen_about');
+  
+  await typeText('Launching Setup Wizard...\n', 'info', 30);
+  await new Promise(r => setTimeout(r, 500));
+  
+  window.location.href = 'setup.html';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'F5' || e.key === 'f5') {
+    e.preventDefault();
+    insertBootdrive();
+  } else if (e.key === 'Escape' || (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'b')) {
+    // Do nothing for BIOS prompt
+    return;
+  } else if (!bootdriveInserted && canInsertBootdrive) {
+    // Any other key restarts
+    location.href = 'boot.html';
+  }
+});
 
 boot();
 </script>
 
 </body>
 </html>
+
