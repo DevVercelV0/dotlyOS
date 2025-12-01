@@ -9,6 +9,8 @@
 if (!localStorage.getItem('dotly_setup_complete')) {
   window.location.href = 'setup.html';
 }
+// Check if user is locked - show lock screen if needed
+let isLocked = true;
 </script>
 <style>
 /* --- Base --- */
@@ -68,6 +70,26 @@ i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background
 .tool{padding:6px 10px;border-radius:8px;background:#1a1f2a;border:1px solid var(--border);color:#cbd3db}
 .resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#2a3140 0)}
 
+/* --- Lock Screen --- */
+#lockScreen{position:fixed;inset:0;background:#0a0c10 url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;display:flex;align-items:center;justify-content:center;z-index:9999;opacity:1;transition:opacity .4s ease}
+#lockScreen.hidden{opacity:0;pointer-events:none}
+.lock-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,.8))}
+.lock-container{position:relative;z-index:10;text-align:center}
+.lock-time{font-size:64px;font-weight:300;margin-bottom:8px;letter-spacing:2px}
+.lock-date{font-size:18px;color:#9aa0a6;margin-bottom:40px}
+.lock-widget{margin-bottom:30px;background:rgba(20,23,28,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px;max-width:300px;margin-left:auto;margin-right:auto}
+.lock-widget-title{color:#9aa0a6;font-size:12px;margin-bottom:8px;text-transform:uppercase}
+.lock-widget-value{font-size:18px;font-weight:600;color:#e6e6e6}
+.lock-input-area{margin-top:40px;background:rgba(20,23,28,.8);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:30px;max-width:320px;margin-left:auto;margin-right:auto}
+.lock-input-area input{width:100%;padding:14px;border-radius:10px;background:#0f131a;border:1px solid rgba(255,255,255,.12);color:#e6e6e6;font-size:16px;text-align:center;letter-spacing:2px;transition:all .2s ease}
+.lock-input-area input:focus{outline:none;border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,.2)}
+.lock-input-area input::placeholder{color:#5f6368}
+.lock-button{width:100%;padding:12px;margin-top:16px;border:none;border-radius:10px;background:#1a73e8;color:white;font-weight:600;cursor:pointer;transition:.2s ease;text-transform:uppercase;letter-spacing:1px}
+.lock-button:hover{background:#1558b0;transform:translateY(-2px);box-shadow:0 8px 16px rgba(26,115,232,.3)}
+.lock-button:active{transform:translateY(0)}
+.lock-error{color:#ff9999;font-size:12px;margin-top:12px;display:none}
+.lock-error.show{display:block}
+
 /* --- Files app --- */
 .files-list{padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .file{border:1px solid var(--border);border-radius:10px;background:#161b25;padding:10px}
@@ -97,6 +119,25 @@ i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background
 </style>
 </head>
 <body>
+<div id="lockScreen" aria-label="Lock screen">
+  <div class="lock-overlay"></div>
+  <div class="lock-container">
+    <div class="lock-time" id="lockTime">21:53</div>
+    <div class="lock-date" id="lockDate">Monday, December 1, 2025</div>
+    
+    <div class="lock-widget">
+      <div class="lock-widget-title">Battery</div>
+      <div class="lock-widget-value" id="lockBattery">83%</div>
+    </div>
+
+    <div class="lock-input-area">
+      <input type="password" id="lockPassword" placeholder="Enter admin password" autocomplete="off">
+      <button class="lock-button" onclick="unlockScreen()">Unlock</button>
+      <div class="lock-error" id="lockError">Incorrect password</div>
+    </div>
+  </div>
+</div>
+
 <div id="desktop" aria-label="Desktop wallpaper">
   <div id="wall-fade"></div>
   <div id="greeting">Good evening, idk</div>
@@ -299,6 +340,45 @@ const launcher=document.getElementById('launcher');
 const appgrid=document.getElementById('appgrid');
 const search=document.getElementById('search');
 
+/* ========== Lock Screen ========== */
+function updateLockScreen(){
+  const d=new Date();
+  const h=d.getHours(),m=(''+d.getMinutes()).padStart(2,'0'),dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()],dom=d.getDate(),mon=d.toLocaleString('en-US',{month:'long'}),y=d.getFullYear();
+  document.getElementById('lockTime').textContent=`${(''+h).padStart(2,'0')}:${m}`;
+  document.getElementById('lockDate').textContent=`${dow}, ${mon} ${dom}, ${y}`;
+}
+
+function unlockScreen(){
+  const pass=document.getElementById('lockPassword').value;
+  const user=JSON.parse(localStorage.getItem('dotly_user')||'{}');
+  if(pass===user.adminPass){
+    document.getElementById('lockScreen').classList.add('hidden');
+    document.getElementById('lockPassword').value='';
+    isLocked=false;
+  }else{
+    const err=document.getElementById('lockError');
+    err.classList.add('show');
+    setTimeout(()=>err.classList.remove('show'),3000);
+    document.getElementById('lockPassword').value='';
+  }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  updateLockScreen();
+  setInterval(updateLockScreen,1000);
+  document.getElementById('lockPassword').addEventListener('keypress',e=>{if(e.key==='Enter')unlockScreen();});
+});
+
+/* ========== System Directory ========== */
+const systemFiles=[
+  {name:'boot.log',size:12,type:'log',desc:'System boot log',locked:true},
+  {name:'config.sys',size:4,type:'cfg',desc:'System configuration',locked:true},
+  {name:'drivers.ini',size:8,type:'ini',desc:'Driver manifest',locked:true},
+  {name:'kernel.bin',size:128,type:'bin',desc:'OS kernel binary',locked:true},
+  {name:'services.txt',size:5,type:'txt',desc:'Active services',locked:true},
+  {name:'version.info',size:1,type:'txt',desc:'DotlyOS v1.0',locked:true}
+];
+
 function init(){
   setWallpaper(S.s.wallpaper);
   setGreeting();
@@ -415,23 +495,63 @@ function enableResize(win){
 
 /* ========== Apps: Files ========== */
 function renderFiles(win){
+  let currentPath='home';
   const list=win.querySelector('#filesList');
-  const draw=()=>{list.innerHTML=''; (S.s.files.length?S.s.files:[{name:'README.txt',size:42,ts:Date.now()}]).forEach((f,i)=>{
-    const el=document.createElement('div'); el.className='file';
-    el.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4c4.svg"></div>
-                  <div class="fn">${f.name}</div><div class="meta">${f.size} KB</div>
-                  <button class="tool" data-del="${i}">Delete</button>`;
-    el.querySelector('[data-del]').onclick=()=>{S.s.files.splice(i,1);S.save();draw();};
-    el.onclick=e=>{
-      if(e.target.dataset.del) return;
-      editFile(i);
-    };
-    list.appendChild(el);
-  })};
+  const pathEl=document.createElement('div');
+  pathEl.style.cssText='padding:8px;color:#9aa0a6;font-size:12px;border-bottom:1px solid var(--border);margin-bottom:8px;font-family:monospace';
+  win.querySelector('.toolbar').insertBefore(pathEl,win.querySelector('[data-act="newfile"]'));
+  
+  const draw=()=>{
+    list.innerHTML='';
+    pathEl.textContent=currentPath==='system'?'/System':'/Home';
+    
+    if(currentPath==='system'){
+      const sysBtn=document.createElement('div');
+      sysBtn.className='file';
+      sysBtn.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4c2.svg"></div>
+                        <div class="fn">..</div><div class="meta">parent</div>`;
+      sysBtn.onclick=()=>{currentPath='home';draw();};
+      sysBtn.style.cursor='pointer';
+      list.appendChild(sysBtn);
+      
+      systemFiles.forEach(f=>{
+        const el=document.createElement('div');el.className='file';el.style.opacity='0.7';
+        el.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4c4.svg" style="opacity:0.6"></div>
+                      <div class="fn">${f.name}</div><div class="meta">${f.size} KB</div>`;
+        el.style.cursor='not-allowed';
+        el.title=f.desc+' (Read-only)';
+        list.appendChild(el);
+      });
+    }else{
+      const sysBtn=document.createElement('div');
+      sysBtn.className='file';
+      sysBtn.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f513.svg"></div>
+                        <div class="fn">System</div><div class="meta">folder</div>`;
+      sysBtn.onclick=()=>{currentPath='system';draw();};
+      sysBtn.style.cursor='pointer';
+      sysBtn.style.borderColor='var(--blue)';
+      list.appendChild(sysBtn);
+      
+      (S.s.files.length?S.s.files:[{name:'README.txt',size:42,ts:Date.now()}]).forEach((f,i)=>{
+        const el=document.createElement('div');el.className='file';
+        el.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4c4.svg"></div>
+                      <div class="fn">${f.name}</div><div class="meta">${f.size} KB</div>
+                      <button class="tool" data-del="${i}">Delete</button>`;
+        el.querySelector('[data-del]').onclick=()=>{S.s.files.splice(i,1);S.save();draw();};
+        el.onclick=e=>{
+          if(e.target.dataset.del) return;
+          editFile(i);
+        };
+        list.appendChild(el);
+      });
+    }
+  };
+  
   draw();
-  win.querySelector('[data-act="newfile"]').onclick=()=>{const n='note_'+Math.random().toString(36).slice(2)+'.txt';S.s.files.push({name:n,size:1,ts:Date.now(),body:''});S.save();draw();}
-  win.querySelector('[data-act="import"]').onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.onchange=()=>{const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{S.s.files.push({name:f.name,size:Math.ceil(r.result.length/1024),ts:Date.now(),body:r.result});S.save();draw();}; r.readAsText(f)}; inp.click();}
+  win.querySelector('[data-act="newfile"]').onclick=()=>{if(currentPath==='system'){alert('Cannot create files in System directory');return;} const n='note_'+Math.random().toString(36).slice(2)+'.txt';S.s.files.push({name:n,size:1,ts:Date.now(),body:''});S.save();draw();}
+  win.querySelector('[data-act="import"]').onclick=()=>{if(currentPath==='system'){alert('Cannot import files to System directory');return;} const inp=document.createElement('input');inp.type='file';inp.onchange=()=>{const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{S.s.files.push({name:f.name,size:Math.ceil(r.result.length/1024),ts:Date.now(),body:r.result});S.save();draw();}; r.readAsText(f)}; inp.click();}
   win.querySelector('[data-act="export"]').onclick=()=>{if(!S.s.files.length) return; const blob=new Blob([S.s.files.map(f=>`--- ${f.name} ---\n${f.body||''}\n`).join('\n')],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='files_export.txt'; a.click();}
+  
   function editFile(idx){
     const f=S.s.files[idx];
     const w=openWin('tpl-chrome'); w.querySelector('.name').textContent=f?.name||'Document';

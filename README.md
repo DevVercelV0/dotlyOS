@@ -27,6 +27,14 @@ Your saved credentials and settings will be remembered. Access account informati
 - Account information stored securely in browser localStorage
 - Logout option available in Settings to reset the OS
 
+### Lock Screen
+After setup, DotlyOS displays a beautiful lock screen that requires your admin password to unlock:
+- **Real-time clock and date display**
+- **Battery status widget**
+- **Password authentication**
+- **Dark theme with glassmorphic design**
+- **Press Enter or click Unlock to access the desktop**
+
 ## ✨ Features
 
 ### Core System
@@ -40,6 +48,13 @@ Your saved credentials and settings will be remembered. Access account informati
 
 #### Productivity
 - **Files**: File management with import/export capabilities
+  - **/Home** - Your personal files directory
+  - **/System** - Read-only system files and configuration
+    - System boot logs
+    - Configuration files
+    - Kernel and driver information
+    - Service manifests
+    - OS version information
 - **Todo List**: Task management with completion tracking
 - **Calendar**: Monthly calendar view with date navigation
 - **Docs**: Document editor placeholder
