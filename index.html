@@ -75,22 +75,30 @@ i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background
 .resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#2a3140 0)}
 
 /* --- Lock Screen --- */
-#lockScreen{position:fixed;inset:0;background:#0a0c10 url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;display:flex;align-items:center;justify-content:center;z-index:9999;opacity:1;transition:opacity .4s ease}
+#lockScreen{position:fixed;inset:0;background:#0a0c10 url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;display:flex;align-items:center;justify-content:center;z-index:9999;opacity:1;transition:opacity .4s ease;flex-direction:column}
 #lockScreen.hidden{opacity:0;pointer-events:none}
-.lock-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,.8))}
-.lock-container{position:relative;z-index:10;text-align:center}
-.lock-time{font-size:64px;font-weight:300;margin-bottom:8px;letter-spacing:2px}
-.lock-date{font-size:18px;color:#9aa0a6;margin-bottom:40px}
-.lock-widget{margin-bottom:30px;background:rgba(20,23,28,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px;max-width:300px;margin-left:auto;margin-right:auto}
-.lock-widget-title{color:#9aa0a6;font-size:12px;margin-bottom:8px;text-transform:uppercase}
-.lock-widget-value{font-size:18px;font-weight:600;color:#e6e6e6}
-.lock-input-area{margin-top:40px;background:rgba(20,23,28,.8);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:30px;max-width:320px;margin-left:auto;margin-right:auto}
-.lock-input-area input{width:100%;padding:14px;border-radius:10px;background:#0f131a;border:1px solid rgba(255,255,255,.12);color:#e6e6e6;font-size:16px;text-align:center;letter-spacing:2px;transition:all .2s ease}
-.lock-input-area input:focus{outline:none;border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,.2)}
-.lock-input-area input::placeholder{color:#5f6368}
-.lock-button{width:100%;padding:12px;margin-top:16px;border:none;border-radius:10px;background:#1a73e8;color:white;font-weight:600;cursor:pointer;transition:.2s ease;text-transform:uppercase;letter-spacing:1px}
-.lock-button:hover{background:#1558b0;transform:translateY(-2px);box-shadow:0 8px 16px rgba(26,115,232,.3)}
-.lock-button:active{transform:translateY(0)}
+.lock-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,.8));transition:opacity .3s ease}
+.lock-overlay.reveal{opacity:0.2}
+.lock-container{position:absolute;top:20%;z-index:10;text-align:center;cursor:pointer;transition:all .4s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;width:100%}
+.lock-time{font-size:80px;font-weight:700;margin-bottom:16px;letter-spacing:2px;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);opacity:1;transition:opacity .3s ease}
+.lock-time.hide{opacity:0;pointer-events:none}
+.lock-date{font-size:28px;color:#ccc;margin-bottom:60px;font-weight:600;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.3);opacity:1;transition:opacity .3s ease}
+.lock-date.hide{opacity:0;pointer-events:none}
+.lock-widget{margin-bottom:30px;background:transparent;backdrop-filter:none;border:none;padding:20px;max-width:300px;margin-left:auto;margin-right:auto;pointer-events:none}
+.lock-widget-title{color:transparent;font-size:12px;margin-bottom:8px;text-transform:uppercase}
+.lock-widget-value{font-size:18px;font-weight:600;color:transparent}
+.lock-profile{display:none;align-items:center;flex-direction:column;gap:16px;margin-bottom:0;opacity:0;transition:all .3s ease;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;background:transparent;backdrop-filter:none;padding:0}
+.lock-profile.show{display:flex;opacity:1}
+.lock-profile-pic{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);display:flex;align-items:center;justify-content:center;font-size:48px;border:4px solid rgba(255,255,255,.3);box-shadow:0 8px 32px rgba(0,0,0,.4);background-size:cover;background-position:center;background-color:#667eea}
+.lock-profile-name{font-size:20px;font-weight:500;color:#fff;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.lock-input-area{position:fixed;bottom:20%;left:50%;transform:translateX(-50%);background:transparent;backdrop-filter:none;border:none;border-radius:0;padding:24px;max-width:380px;width:90%;opacity:0;pointer-events:none;transition:all .4s ease;box-shadow:none;z-index:15}
+.lock-input-area.reveal{opacity:1;pointer-events:auto}
+.lock-input-area input{width:100%;padding:12px 16px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:14px;text-align:center;letter-spacing:1px;transition:all .2s ease;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+.lock-input-area input:focus{outline:none;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.15);box-shadow:0 0 0 2px rgba(255,255,255,.1)}
+.lock-input-area input::placeholder{color:rgba(255,255,255,.5)}
+.lock-button{width:100%;padding:10px;margin-top:12px;border:none;border-radius:4px;background:#0078d4;color:white;font-weight:500;cursor:pointer;transition:.2s ease;font-size:14px;letter-spacing:0.5px;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+.lock-button:hover{background:#1084d7;box-shadow:0 4px 12px rgba(0,120,212,.3)}
+.lock-button:active{background:#106ebe}
 .lock-error{color:#ff9999;font-size:12px;margin-top:12px;display:none}
 .lock-error.show{display:block}
 
@@ -138,25 +146,35 @@ i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background
 .wallpaper{height:70px;border-radius:8px;border:1px solid var(--border);background-size:cover;background-position:center}
 .note{color:#9aa0a6;font-size:12px;padding:10px}
 .calc-btn{flex:1;padding:10px;font-weight:600}
+
+/* --- Power Buttons & Context Menu --- */
+.power-btn{padding:8px 12px;border-radius:6px;border:1px solid rgba(0,0,0,.2);font-weight:500;cursor:pointer;font-size:13px;transition:all .2s ease;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.power-btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.power-btn:active{transform:translateY(0)}
+.context-menu.hidden{display:none}
+.context-item{padding:8px 16px;cursor:pointer;color:#000;transition:background .15s ease;user-select:none}
+.context-item:hover{background:#f0f0f0}
+.context-item:active{background:#e0e0e0}
+.context-divider{margin:4px 0!important}
 </style>
 </head>
 <body>
-<div id="lockScreen" aria-label="Lock screen">
+<div id="lockScreen" aria-label="Lock screen" onclick="revealLockInput()">
   <div class="lock-overlay"></div>
-  <div class="lock-container">
+  <div class="lock-container" id="lockContainer">
     <div class="lock-time" id="lockTime">21:53</div>
     <div class="lock-date" id="lockDate">Monday, December 1, 2025</div>
     
-    <div class="lock-widget">
-      <div class="lock-widget-title">Battery</div>
-      <div class="lock-widget-value" id="lockBattery">83%</div>
+    <div class="lock-profile" id="lockProfile">
+      <div class="lock-profile-pic" id="lockProfilePic">👤</div>
+      <div class="lock-profile-name" id="lockProfileName">User</div>
     </div>
+  </div>
 
-    <div class="lock-input-area">
-      <input type="password" id="lockPassword" placeholder="Enter admin password" autocomplete="off">
-      <button class="lock-button" onclick="unlockScreen()">Unlock</button>
-      <div class="lock-error" id="lockError">Incorrect password</div>
-    </div>
+  <div class="lock-input-area" id="lockInputArea">
+    <input type="password" id="lockPassword" placeholder="Password" autocomplete="off" onclick="event.stopPropagation()">
+    <button class="lock-button" onclick="unlockScreen(); event.stopPropagation()">Sign in</button>
+    <div class="lock-error" id="lockError">Incorrect password</div>
   </div>
 </div>
 
@@ -168,6 +186,17 @@ i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background
     <div class="widget"><div class="title">Network</div><div class="value" id="netStat">Connected</div></div>
     <div class="widget"><div class="title">Battery</div><div class="value" id="batStat">83%</div></div>
     <div class="widget"><div class="title">Storage</div><div class="value" id="storStat">Local offline OK</div></div>
+  </div>
+
+  <!-- Right-click context menu -->
+  <div id="contextMenu" class="context-menu hidden" style="position:fixed;background:white;border:1px solid #ccc;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,0.15);z-index:1001;min-width:200px;padding:4px 0">
+    <div class="context-item" data-action="refresh">🔄 Refresh Desktop</div>
+    <div class="context-divider" style="height:1px;background:#eee;margin:4px 0"></div>
+    <div class="context-item" data-action="toggleDark">🌙 Toggle Dark Mode</div>
+    <div class="context-divider" style="height:1px;background:#eee;margin:4px 0"></div>
+    <div class="context-item" data-action="lock">🔒 Lock</div>
+    <div class="context-item" data-action="restart">🔄 Restart</div>
+    <div class="context-item" data-action="shutdown">⏻ Shutdown</div>
   </div>
 
   <div id="shelf" role="toolbar" aria-label="Shelf">
@@ -264,6 +293,13 @@ i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background
   <div class="win" data-name="Settings">
     <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Settings</div></div>
     <div class="content">
+      <div class="note" style="margin-bottom:10px">Account</div>
+      <div class="setting" style="flex-direction:column;align-items:flex-start;gap:10px">
+        <span>Profile Picture</span>
+        <input type="file" id="profilePicUpload" accept="image/*" style="width:100%;padding:8px;border-radius:6px;background:#151a23;border:1px solid var(--border);color:#cbd3db;cursor:pointer">
+        <small style="color:#9aa0a6">Upload a profile picture for your lock screen</small>
+      </div>
+      <div class="note" style="margin-top:15px">Display</div>
       <div class="setting"><span>Clock format</span><div class="switch" id="clock24"><b></b></div></div>
       <div class="setting"><span>Greeting style</span><div class="switch on" id="greet"><b></b></div></div>
       <div class="note">Wallpaper</div>
@@ -343,6 +379,66 @@ $</div>
     <div class="toolbar" style="justify-content:space-between"><button class="tool" id="calPrev">← Prev</button><div id="calMonth" style="color:#cbd3db;font-weight:600">December 2025</div><button class="tool" id="calNext">Next →</button></div>
     <div class="content" style="padding:10px">
       <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-compiler">
+  <div class="win" data-name="HTML to DRX Compiler">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">HTML to DRX Compiler</div></div>
+    <div class="content" style="padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto">
+      <div>
+        <label style="color:#cbd3db;font-weight:600">Program Name</label>
+        <input id="drxName" type="text" placeholder="e.g., my-app" style="width:100%;padding:8px;border-radius:4px;background:#151a23;border:1px solid var(--border);color:#cbd3db;margin-top:6px">
+      </div>
+      
+      <div>
+        <label style="color:#cbd3db;font-weight:600">HTML Code</label>
+        <textarea id="drxHtml" placeholder="<div>Hello World</div>" style="width:100%;height:120px;padding:8px;border-radius:4px;background:#151a23;border:1px solid var(--border);color:#cbd3db;font-family:monospace;font-size:12px;margin-top:6px;resize:none"></textarea>
+      </div>
+      
+      <div>
+        <label style="color:#cbd3db;font-weight:600">JavaScript Code</label>
+        <textarea id="drxJs" placeholder="function(api){console.log('Hello');}" style="width:100%;height:120px;padding:8px;border-radius:4px;background:#151a23;border:1px solid var(--border);color:#cbd3db;font-family:monospace;font-size:12px;margin-top:6px;resize:none"></textarea>
+        <small style="color:#9aa0a6;margin-top:6px;display:block">Note: Wrap code in a function that receives the api object</small>
+      </div>
+      
+      <button style="padding:10px;border-radius:6px;background:#34a853;color:white;border:none;font-weight:600;cursor:pointer;transition:all .2s ease" onmouseover="this.style.background='#3da95e'" onmouseout="this.style.background='#34a853'" onclick="compileDrx()">
+        ⚙ Compile & Download
+      </button>
+      
+      <small style="color:#9aa0a6">Your compiled DRX file will appear in the launcher and can be edited via C32 > dotlysystem > programs</small>
+    </div>
+    <div class="resize"></div>
+  </div>
+</template>
+
+<template id="tpl-power">
+  <div class="win" data-name="Power Controls">
+    <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Power Controls</div></div>
+    <div class="content" style="padding:20px;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center">
+      <div style="text-align:center;margin-bottom:10px">
+        <div style="font-size:18px;font-weight:600;color:#cbd3db">System Power Controls</div>
+        <div style="color:#9aa0a6;font-size:12px;margin-top:6px">Manage your computer's power states</div>
+      </div>
+      
+      <button style="width:100%;max-width:280px;padding:12px 20px;border-radius:6px;background:#0078d4;color:white;border:none;font-weight:500;font-size:14px;cursor:pointer;transition:all .2s ease" onmouseover="this.style.background='#1084d7'" onmouseout="this.style.background='#0078d4'" onclick="lockComputer()">
+        🔒 Lock Computer
+      </button>
+      
+      <button style="width:100%;max-width:280px;padding:12px 20px;border-radius:6px;background:#f7630c;color:white;border:none;font-weight:500;font-size:14px;cursor:pointer;transition:all .2s ease" onmouseover="this.style.background='#f8720d'" onmouseout="this.style.background='#f7630c'" onclick="restartComputer()">
+        🔄 Restart System
+      </button>
+      
+      <button style="width:100%;max-width:280px;padding:12px 20px;border-radius:6px;background:#e81c04;color:white;border:none;font-weight:500;font-size:14px;cursor:pointer;transition:all .2s ease" onmouseover="this.style.background='#f03015'" onmouseout="this.style.background='#e81c04'" onclick="shutdownComputer()">
+        ⏻ Shutdown System
+      </button>
+      
+      <div style="border-top:1px solid var(--border);width:100%;margin-top:16px;padding-top:16px;font-size:12px;color:#9aa0a6;text-align:center">
+        <div style="margin-bottom:8px"><strong style="color:#cbd3db">Keyboard Shortcuts</strong></div>
+        <div>Ctrl+Alt+L = Lock</div>
+      </div>
     </div>
     <div class="resize"></div>
   </div>
@@ -429,6 +525,8 @@ const Apps=[
   {id:'calendar',name:'Calendar',icon:'1f4c5',open:()=>openWin('tpl-calendar',renderCalendar)},
   {id:'camera',name:'Camera',icon:'1f4f7',open:()=>minimalWin('Camera')},
   {id:'docs',name:'Docs',icon:'1f4c4',open:()=>minimalWin('Docs')},
+  {id:'compiler',name:'HTML to DRX Compiler',icon:'2699',open:()=>openWin('tpl-compiler',renderCompiler)},
+  {id:'power',name:'Power Controls',icon:'26a1',open:()=>openWin('tpl-power')},
   {id:'about',name:'About DotlyOS',icon:'1f6c0',open:()=>openWin('tpl-about')}
 ];
 
@@ -450,6 +548,38 @@ function updateLockScreen(){
   document.getElementById('lockDate').textContent=`${dow}, ${mon} ${dom}, ${y}`;
 }
 
+function revealLockInput(){
+  const lockInputArea=document.getElementById('lockInputArea');
+  const lockOverlay=document.querySelector('.lock-overlay');
+  const lockTime=document.getElementById('lockTime');
+  const lockDate=document.getElementById('lockDate');
+  const lockProfile=document.getElementById('lockProfile');
+  
+  if(!lockInputArea.classList.contains('reveal')){
+    lockInputArea.classList.add('reveal');
+    lockOverlay.classList.add('reveal');
+    lockTime.classList.add('hide');
+    lockDate.classList.add('hide');
+    lockProfile.classList.add('show');
+    document.getElementById('lockPassword').focus();
+  }
+}
+
+function hideLockInput(){
+  const lockInputArea=document.getElementById('lockInputArea');
+  const lockOverlay=document.querySelector('.lock-overlay');
+  const lockTime=document.getElementById('lockTime');
+  const lockDate=document.getElementById('lockDate');
+  const lockProfile=document.getElementById('lockProfile');
+  
+  lockInputArea.classList.remove('reveal');
+  lockOverlay.classList.remove('reveal');
+  lockTime.classList.remove('hide');
+  lockDate.classList.remove('hide');
+  lockProfile.classList.remove('show');
+  document.getElementById('lockPassword').value='';
+}
+
 function unlockScreen(){
   const pass=document.getElementById('lockPassword').value;
   const user=JSON.parse(localStorage.getItem('dotly_user')||'{}');
@@ -465,10 +595,120 @@ function unlockScreen(){
   }
 }
 
+/* ========== Power Controls ========== */
+function lockComputer() {
+  document.getElementById('lockScreen').classList.remove('hidden');
+  isLocked = true;
+  document.getElementById('lockPassword').value = '';
+  hideContextMenu();
+}
+
+function restartComputer() {
+  showWinDialog('Restart Computer', 'Your computer will restart in a few moments.', ['OK']);
+  setTimeout(() => {
+    window.location.reload();
+  }, 2000);
+  hideContextMenu();
+}
+
+function shutdownComputer() {
+  showWinDialog('Shutdown', 'Your computer is shutting down...', ['OK']);
+  setTimeout(() => {
+    window.location.href = 'boot.html';
+  }, 2000);
+  hideContextMenu();
+}
+
+/* ========== Context Menu ========== */
+function showContextMenu(x, y) {
+  const menu = document.getElementById('contextMenu');
+  menu.classList.remove('hidden');
+  menu.style.left = x + 'px';
+  menu.style.top = y + 'px';
+}
+
+function hideContextMenu() {
+  document.getElementById('contextMenu').classList.add('hidden');
+}
+
+document.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  showContextMenu(e.clientX, e.clientY);
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#contextMenu')) {
+    hideContextMenu();
+  }
+});
+
+// Context menu item actions
+document.addEventListener('DOMContentLoaded', () => {
+  const contextItems = document.querySelectorAll('.context-item');
+  contextItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const action = item.getAttribute('data-action');
+      handleContextAction(action);
+      hideContextMenu();
+    });
+  });
+});
+
+function handleContextAction(action) {
+  switch(action) {
+    case 'refresh':
+      window.location.reload();
+      break;
+    case 'toggleDark':
+      document.body.style.filter = document.body.style.filter === 'invert(1)' ? 'invert(0)' : 'invert(1)';
+      break;
+    case 'lock':
+      lockComputer();
+      break;
+    case 'restart':
+      restartComputer();
+      break;
+    case 'shutdown':
+      shutdownComputer();
+      break;
+  }
+}
+
+// Power button click handlers
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('lockBtn').addEventListener('click', lockComputer);
+  document.getElementById('restartBtn').addEventListener('click', restartComputer);
+  document.getElementById('shutdownBtn').addEventListener('click', shutdownComputer);
+});
+
+// Keyboard shortcut for lock (Ctrl+Alt+L)
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.altKey && e.key === 'l') {
+    e.preventDefault();
+    lockComputer();
+  }
+});
+
 document.addEventListener('DOMContentLoaded',()=>{
   updateLockScreen();
+  const user=JSON.parse(localStorage.getItem('dotly_user')||'{}');
+  const profilePic=document.getElementById('lockProfilePic');
+  if(user.username){
+    document.getElementById('lockProfileName').textContent=user.fullname||user.username;
+  }
+  if(user.profilePic){
+    profilePic.style.backgroundImage=`url('${user.profilePic}')`;
+    profilePic.textContent='';
+  }
   setInterval(updateLockScreen,1000);
-  document.getElementById('lockPassword').addEventListener('keypress',e=>{if(e.key==='Enter')unlockScreen();});
+  document.getElementById('lockPassword').addEventListener('keypress',e=>{
+    if(e.key==='Enter')unlockScreen();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&document.getElementById('lockInputArea').classList.contains('reveal')){
+      hideLockInput();
+    }
+  });
 });
 
 /* ========== System Directory ========== */
@@ -481,7 +721,105 @@ const systemFiles=[
   {name:'version.info',size:1,type:'txt',desc:'DotlyOS v1.0',locked:true}
 ];
 
+/* ========== DRX File System (Dotly Runtime eXecutable) ========== */
+function initSystemFiles(){
+  // Initialize C32 drive with dotlysystem folder
+  let drive=JSON.parse(localStorage.getItem('dotly_c32_drive')||'{}');
+  
+  // Check if we need to reinitialize or repair
+  const needsInit = !drive.folders || !drive.folders.dotlysystem || !drive.folders.dotlysystem.folders;
+  
+  if(needsInit){
+    drive={
+      folders:{
+        dotlysystem:{
+          folders:{
+            'war.config.json':{
+              type:'json',
+              content:{
+                version:'1.0',
+                toggle:'Dynamic system',
+                warningTitle:'System Warning',
+                warningMessage:'No custom DRX loaded',
+                spam_enabled:false
+              }
+            },
+            programs:{
+              'hello-world':{
+                type:'drx',
+                content:{
+                  type:'drx',
+                  name:'hello-world',
+                  icon:'1f44b',
+                  html:'<div style="padding:20px;text-align:center"><h2>Hello World!</h2><p>This is a demo DRX app</p><p id="output"></p></div>',
+                  js:'function(api){document.getElementById("output").textContent="DRX is working!";}',
+                  created:new Date().toISOString()
+                }
+              }
+            }
+          }
+        }
+      }
+    };
+    localStorage.setItem('dotly_c32_drive',JSON.stringify(drive));
+  }
+}
+
+function getDriveFile(path){
+  const drive=JSON.parse(localStorage.getItem('dotly_c32_drive')||'{}');
+  const parts=path.split('>').map(p=>p.trim());
+  let current=drive.folders;
+  for(let part of parts){
+    if(current[part]){
+      current=current[part].folders||current[part].content||current[part];
+    }else return null;
+  }
+  return current;
+}
+
+function saveDriveFile(path,data){
+  const drive=JSON.parse(localStorage.getItem('dotly_c32_drive')||'{}');
+  const parts=path.split('>').map(p=>p.trim());
+  let current=drive.folders;
+  for(let i=0;i<parts.length-1;i++){
+    const part=parts[i];
+    if(!current[part]) current[part]={folders:{}};
+    current=current[part].folders;
+  }
+  current[parts[parts.length-1]]=data;
+  localStorage.setItem('dotly_c32_drive',JSON.stringify(drive));
+}
+
+// DRX - Simple JavaScript API for creating executable files
+const DRX={
+  create:(name,html,js)=>{
+    const drxFile={
+      type:'drx',
+      name:name,
+      icon:'26a1',
+      html:html,
+      js:js,
+      created:new Date().toISOString()
+    };
+    saveDriveFile(`C32 > dotlysystem > programs > ${name}`,{type:'drx',content:drxFile});
+    return drxFile;
+  },
+  getWarningConfig:()=>getDriveFile('C32 > dotlysystem > war.config.json'),
+  setWarningConfig:(config)=>saveDriveFile('C32 > dotlysystem > war.config.json',{type:'json',content:config}),
+  getProgram:(name)=>getDriveFile(`C32 > dotlysystem > programs > ${name}`),
+  listPrograms:()=>{
+    const drive=JSON.parse(localStorage.getItem('dotly_c32_drive')||'{}');
+    const programs=drive.folders?.dotlysystem?.folders?.programs||{};
+    return Object.keys(programs).map(k=>{
+      const prog=programs[k];
+      const content=prog.content||prog;
+      return {name:k,...content};
+    });
+  }
+};
+
 function init(){
+  initSystemFiles();
   setWallpaper(S.s.wallpaper);
   setGreeting();
   renderClock();
@@ -534,7 +872,9 @@ function bindLauncher(){
 function toggleLauncher(){launcher.classList.toggle('hidden')}
 function renderAppGrid(){
   const q=search.value.trim().toLowerCase();
-  const list=Apps.filter(a=>!q||a.name.toLowerCase().includes(q)||a.id.includes(q) );
+  const drxApps=DRX.listPrograms().map(p=>({id:p.name,name:p.name,icon:p.icon,open:()=>openDrxApp(p.name)}));
+  const allApps=[...Apps,...drxApps];
+  const list=allApps.filter(a=>!q||a.name.toLowerCase().includes(q)||a.id.includes(q) );
   appgrid.innerHTML='';
   list.forEach(a=>{
     const el=document.createElement('div');el.className='app';
@@ -551,6 +891,24 @@ function renderAppGrid(){
     };
     appgrid.appendChild(el);
   });
+}
+
+function openDrxApp(name){
+  const prog=DRX.getProgram(name);
+  if(!prog||!prog.content) return alert(`Could not load ${name}`);
+  const content=prog.content;
+  const w=openWin('tpl-chrome');
+  w.querySelector('.name').textContent=content.name;
+  w.querySelector('.toolbar').remove();
+  const iframe=w.querySelector('iframe');
+  iframe.srcdoc=content.html;
+  setTimeout(()=>{
+    try{
+      const iframeWindow=iframe.contentWindow;
+      const drxApi={DRX,openWin,showWinDialog};
+      eval('('+content.js+')').call(iframeWindow,drxApi);
+    }catch(e){console.error('DRX error:',e);}
+  },100);
 }
 
 /* ========== Shelf buttons open apps ========== */
@@ -605,6 +963,8 @@ function enableResize(win){
 /* ========== Apps: Files ========== */
 function renderFiles(win){
   let currentPath='home';
+  let currentDrive='C32';
+  let currentFolder='';
   const list=win.querySelector('#filesList');
   const pathEl=document.createElement('div');
   pathEl.style.cssText='padding:8px;color:#9aa0a6;font-size:12px;border-bottom:1px solid var(--border);margin-bottom:8px;font-family:monospace';
@@ -612,7 +972,64 @@ function renderFiles(win){
   
   const draw=()=>{
     list.innerHTML='';
-    pathEl.textContent=currentPath==='system'?'/System':'/Home';
+    
+    // Determine path display
+    let displayPath='/Home';
+    if(currentPath==='c32') displayPath=`C32:${currentFolder?'/'+currentFolder:''}`;
+    else if(currentPath==='system') displayPath='/System';
+    
+    pathEl.textContent=displayPath;
+    
+    if(currentPath==='c32'){
+      const driveData=JSON.parse(localStorage.getItem('dotly_c32_drive')||'{}');
+      let items=[];
+      
+      // Root folder view
+      if(!currentFolder){
+        items=[
+          {name:'dotlysystem',type:'folder',icon:'1f4c2'},
+          {name:'programs',type:'folder',icon:'1f4c2'}
+        ];
+      }
+      // dotlysystem folder
+      else if(currentFolder==='dotlysystem'){
+        items=[
+          {name:'..',type:'parent',icon:'1f513'},
+          {name:'war.config.json',type:'file',icon:'1f4c4',size:'1 KB'}
+        ];
+      }
+      // programs folder
+      else if(currentFolder==='programs'){
+        items=[{name:'..',type:'parent',icon:'1f513'}];
+        const programs=driveData.folders?.dotlysystem?.folders?.programs||{};
+        Object.keys(programs).forEach(name=>{
+          items.push({name:name,type:'app',icon:'26a1',size:'~2 KB'});
+        });
+      }
+      
+      items.forEach(item=>{
+        const el=document.createElement('div');el.className='file';
+        el.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${item.icon}.svg"></div>
+                      <div class="fn">${item.name}</div><div class="meta">${item.type==='parent'?'..':item.type==='folder'?'folder':item.size||'file'}</div>`;
+        
+        if(item.type==='parent'){
+          el.onclick=()=>{currentFolder='';draw();};
+          el.style.cursor='pointer';
+        }else if(item.type==='folder'){
+          el.onclick=()=>{currentFolder=item.name;draw();};
+          el.style.cursor='pointer';
+          el.style.borderColor='var(--blue)';
+        }else if(item.type==='app'){
+          el.style.cursor='pointer';
+          el.onclick=()=>{openDrxApp(item.name);win.remove();};
+        }else{
+          el.style.cursor='pointer';
+          el.onclick=()=>{alert(`File: ${item.name}\nLocation: C32:${currentFolder}/${item.name}`);};
+        }
+        list.appendChild(el);
+      });
+      return;
+    }
     
     if(currentPath==='system'){
       const sysBtn=document.createElement('div');
@@ -632,6 +1049,15 @@ function renderFiles(win){
         list.appendChild(el);
       });
     }else{
+      const c32Btn=document.createElement('div');
+      c32Btn.className='file';
+      c32Btn.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4be.svg"></div>
+                        <div class="fn">C32 Drive</div><div class="meta">drive</div>`;
+      c32Btn.onclick=()=>{currentPath='c32';currentFolder='';draw();};
+      c32Btn.style.cursor='pointer';
+      c32Btn.style.borderColor='#34a853';
+      list.appendChild(c32Btn);
+      
       const sysBtn=document.createElement('div');
       sysBtn.className='file';
       sysBtn.innerHTML=`<div class="icon"><img alt="" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f513.svg"></div>
@@ -691,6 +1117,33 @@ function renderStore(win){
   });
 }
 
+/* ========== Apps: HTML to DRX Compiler ========== */
+function renderCompiler(win){
+  const nameInput=win.querySelector('#drxName');
+  if(nameInput) nameInput.focus();
+}
+
+function compileDrx(){
+  const name=document.querySelector('#drxName').value.trim();
+  const html=document.querySelector('#drxHtml').value.trim();
+  const js=document.querySelector('#drxJs').value.trim();
+  
+  if(!name){alert('Please enter a program name');return;}
+  if(!html){alert('Please enter HTML code');return;}
+  if(!js){alert('Please enter JavaScript code');return;}
+  
+  try{
+    DRX.create(name,html,js);
+    alert(`✓ Compiled: ${name}\nApp will appear in launcher after refresh`);
+    renderAppGrid();
+    document.querySelector('#drxName').value='';
+    document.querySelector('#drxHtml').value='';
+    document.querySelector('#drxJs').value='';
+  }catch(e){
+    alert('Compilation error: '+e.message);
+  }
+}
+
 /* ========== Apps: Settings (wallpapers, toggles) ========== */
 function renderWallpapers(win){
   const grid=win.querySelector('#wallGrid');
@@ -709,6 +1162,28 @@ function renderWallpapers(win){
     const el=document.createElement('div'); el.className='wallpaper'; el.style.backgroundImage=`url('${w}')`; el.onclick=()=>{S.s.wallpaper=w;S.save();setWallpaper(w)};
     grid.appendChild(el);
   });
+  // Profile picture upload handler
+  const profileUpload=win.querySelector('#profilePicUpload');
+  if(profileUpload){
+    profileUpload.addEventListener('change',e=>{
+      const file=e.target.files[0];
+      if(file){
+        const reader=new FileReader();
+        reader.onload=event=>{
+          const user=JSON.parse(localStorage.getItem('dotly_user')||'{}');
+          user.profilePic=event.target.result;
+          localStorage.setItem('dotly_user',JSON.stringify(user));
+          const profilePic=document.getElementById('lockProfilePic');
+          if(profilePic){
+            profilePic.style.backgroundImage=`url('${event.target.result}')`;
+            profilePic.textContent='';
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
   const clockSw=win.querySelector('#clock24'), greetSw=win.querySelector('#greet');
   clockSw.classList.toggle('on',S.s.clock24); greetSw.classList.toggle('on',S.s.greet);
   clockSw.onclick=()=>{clockSw.classList.toggle('on'); S.s.clock24=clockSw.classList.contains('on'); S.save(); renderClock();};
@@ -732,7 +1207,8 @@ function renderWallpapers(win){
       <span>Full Name</span>
       <span style="color:#cbd3db">${user.fullname||'Not set'}</span>
     </div>
-    <button class="tool" style="width:100%;margin-top:16px;background:#ea4335;color:white" onclick="logoutUser()">Logout</button>
+    <button class="tool" style="width:100%;margin-top:16px;background:#34a853;color:white" onclick="clearDataKeepAccount()">Clear Data (Keep Account)</button>
+    <button class="tool" style="width:100%;margin-top:8px;background:#ea4335;color:white" onclick="logoutUser()">Logout</button>
   `;
   win.querySelector('.content').appendChild(accountDiv);
   
@@ -744,6 +1220,25 @@ function renderWallpapers(win){
     <button class="tool" style="width:100%;margin-top:8px;background:#1a73e8;color:white" onclick="showWinDialog('System Alert', 'This is a Windows-style system warning dialog.\n\nYou can use this for notifications!')">Test Warning</button>
   `;
   win.querySelector('.content').appendChild(demoDiv);
+}
+
+function clearDataKeepAccount(){
+  if(confirm('This will clear all files, apps, and settings.\n\nYour account will be preserved.\n\nContinue?')){
+    // Save account info
+    const user=JSON.parse(localStorage.getItem('dotly_user')||'{}');
+    const bootCompleted=localStorage.getItem('dotly_boot_completed');
+    
+    // Clear everything
+    localStorage.clear();
+    
+    // Restore only account and boot flag
+    if(user.username) localStorage.setItem('dotly_user',JSON.stringify(user));
+    if(bootCompleted) localStorage.setItem('dotly_boot_completed','true');
+    localStorage.setItem('dotly_setup_complete','true');
+    
+    alert('Data cleared! Your account has been preserved.\nReloading...');
+    location.reload();
+  }
 }
 
 function logoutUser(){
@@ -990,7 +1485,10 @@ document.addEventListener('keydown', (e) => {
 let overheatActive = false;
 let overheatWarningCount = 0;
 
-function startCpuOverheatSequence() {
+function startWarningSequence() {
+  const warConfig = DRX.getWarningConfig();
+  if (!warConfig) return;
+  
   if (overheatActive) return;
   overheatActive = true;
   overheatWarningCount = 0;
@@ -1007,12 +1505,16 @@ function startCpuOverheatSequence() {
     }
     
     showWinDialog(
-      'CRITICAL SYSTEM ERROR',
-      'CPU IS TOO HOT!!!\nTHERMAL RUNAWAY DETECTED\n\nACT NOW OR SYSTEM WILL SHUTDOWN',
+      warConfig.content.warningTitle,
+      warConfig.content.warningMessage,
       ['OK']
     );
     overheatWarningCount++;
   }, 800);
+}
+
+function startCpuOverheatSequence() {
+  startWarningSequence();
 }
 
 // Check if overheat parameter is set

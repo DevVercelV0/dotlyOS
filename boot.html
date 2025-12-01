@@ -601,6 +601,7 @@ html, body {
   
   <div class="boot-info">
     Press <span class="boot-key">ESC</span> to enter terminal | Press <span class="boot-key">CTRL+C</span> to access hardware settings | Press <span class="boot-key">CTRL+ALT+C</span> for recovery tools
+    <br>Auto-boot in <span id="bootCountdown" style="color: #ffff00; font-weight: bold;">5</span> seconds (Press any key to stop)
   </div>
 </div>
 
@@ -835,6 +836,8 @@ let terminalOutput = '';
 let hardwareSelected = 1;
 let recoveryToolSelected = 0;
 let currentCpuTemp = 45;
+let autoBootTimer = null;
+let autoBootCancelled = false;
 
 const bootMessages = [
   'DotlyOS Boot Manager v1.0',
@@ -899,9 +902,36 @@ document.addEventListener('DOMContentLoaded', () => {
   startBoot();
   updateBiosTime();
   setInterval(updateBiosTime, 1000);
+  startAutoBootCountdown();
 });
 
+function startAutoBootCountdown() {
+  let countdown = 5;
+  const countdownEl = document.getElementById('bootCountdown');
+  
+  autoBootTimer = setInterval(() => {
+    countdown--;
+    countdownEl.textContent = countdown;
+    
+    if (countdown <= 0) {
+      clearInterval(autoBootTimer);
+      if (!autoBootCancelled) {
+        // Auto-boot: redirect to setup or index
+        localStorage.setItem('dotly_boot_completed', 'true');
+        window.location.href = localStorage.getItem('dotly_setup_complete') ? 'index.html' : 'setup.html';
+      }
+    }
+  }, 1000);
+}
+
 document.addEventListener('keydown', (e) => {
+  if (!autoBootCancelled && bootPhase === 'initial') {
+    autoBootCancelled = true;
+    clearInterval(autoBootTimer);
+    document.getElementById('bootCountdown').textContent = 'cancelled';
+    document.getElementById('bootCountdown').style.color = '#ff5555';
+  }
+  
   if (bootPhase === 'initial') {
     if (e.key === 'Escape') {
       e.preventDefault();

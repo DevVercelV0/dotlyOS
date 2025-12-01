@@ -276,6 +276,254 @@ input::placeholder {
   font-size: 20px;
 }
 
+/* New styles for 20+ step setup */
+
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: #0f131a;
+  color: #e6e6e6;
+  font: 14px system-ui, Segoe UI, Tahoma;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+.license-box {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.license-scroll {
+  background: #0f131a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 16px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #9aa0a6;
+}
+
+.license-scroll h3 {
+  margin: 0 0 12px 0;
+  color: #cbd3db;
+  font-size: 14px;
+}
+
+.license-scroll p {
+  margin: 8px 0;
+}
+
+.system-info-box {
+  background: rgba(26, 115, 232, 0.1);
+  border: 1px solid rgba(26, 115, 232, 0.3);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.system-info-box p {
+  margin: 8px 0;
+  color: #cbd3db;
+}
+
+.installation-log {
+  background: #0f131a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 16px;
+  max-height: 180px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  text-align: left;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.log-line {
+  color: #34a853;
+  margin: 6px 0;
+}
+
+.progress-info {
+  color: #9aa0a6;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.info-box {
+  background: rgba(26, 115, 232, 0.1);
+  border: 1px solid rgba(26, 115, 232, 0.3);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: left;
+  font-size: 12px;
+  color: #cbd3db;
+  line-height: 1.6;
+}
+
+.info-box p {
+  margin: 6px 0;
+}
+
+.theme-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.theme-option {
+  cursor: pointer;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.theme-option:hover {
+  border-color: rgba(26, 115, 232, 0.5);
+  transform: translateY(-2px);
+}
+
+.theme-preview {
+  height: 60px;
+  margin-bottom: 8px;
+}
+
+.theme-option p {
+  padding: 0 12px 12px 12px;
+  margin: 0;
+  font-size: 12px;
+  color: #cbd3db;
+}
+
+.wallpaper-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.wallpaper-option {
+  cursor: pointer;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.wallpaper-option:hover {
+  border-color: rgba(26, 115, 232, 0.5);
+  transform: translateY(-2px);
+}
+
+.wallpaper-preview {
+  height: 70px;
+  margin-bottom: 8px;
+}
+
+.wallpaper-option p {
+  padding: 0 12px 12px 12px;
+  margin: 0;
+  font-size: 12px;
+  color: #cbd3db;
+}
+
+.verification-box {
+  background: #0f131a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.verification-box h3 {
+  margin: 0 0 12px 0;
+  color: #cbd3db;
+  font-size: 14px;
+}
+
+.verification-box p {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #9aa0a6;
+}
+
+.verification-box strong {
+  color: #cbd3db;
+}
+
+.completion-message {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.completion-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 16px;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.completion-message h2 {
+  font-size: 24px;
+  margin: 0 0 8px 0;
+  color: #e6e6e6;
+}
+
+.completion-message p {
+  color: #9aa0a6;
+  margin: 6px 0;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(26, 115, 232, 0.3);
+  border-top: 3px solid #1a73e8;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-messages {
+  text-align: left;
+  background: #0f131a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 20px;
+  font-size: 12px;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.loading-messages .log-line {
+  color: #34a853;
+}
+
 @media (max-width: 600px) {
   .setup-card {
     padding: 40px 30px;
@@ -397,32 +645,705 @@ input::placeholder {
       </div>
     </div>
 
-    <!-- Step 4: Setup Complete -->
+    <!-- Step 4: License Agreement -->
     <div class="setup-step" id="step4">
       <div class="progress-bar">
-        <div class="progress-fill" style="width: 100%;"></div>
+        <div class="progress-fill" style="width: 18%;"></div>
       </div>
-      <div class="logo">✨</div>
-      <h1>All Set!</h1>
-      <p class="subtitle">Your DotlyOS account is ready</p>
+      <h1>License Agreement</h1>
+      <p class="subtitle">Please review the DotlyOS License</p>
+
+      <div class="error-message" id="error4"></div>
+
+      <div class="license-box">
+        <div class="license-scroll">
+          <h3>DotlyOS End User License Agreement (EULA)</h3>
+          <p>This software is provided as-is. By using DotlyOS, you agree to the following terms and conditions:</p>
+          <p>1. You may install DotlyOS on personal devices for personal use only.</p>
+          <p>2. Redistribution and modification of DotlyOS without permission is prohibited.</p>
+          <p>3. DotlyOS is provided without warranty or guarantee.</p>
+          <p>4. The authors are not liable for any damages resulting from use of DotlyOS.</p>
+          <p>5. You agree to respect the intellectual property rights of all included applications.</p>
+          <p>By clicking "I Agree", you acknowledge that you have read and agree to these terms.</p>
+        </div>
+      </div>
+
+      <div class="checkbox-group" style="margin-top: 15px;">
+        <input type="checkbox" id="acceptLicense">
+        <label for="acceptLicense">I have read and agree to the License Agreement</label>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(2)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep4()">Accept & Continue</button>
+      </div>
+    </div>
+
+    <!-- Step 5: System Information -->
+    <div class="setup-step" id="step5">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 23%;"></div>
+      </div>
+      <h1>System Information</h1>
+      <p class="subtitle">Configure your system details</p>
+
+      <div class="error-message" id="error5"></div>
+
+      <div class="form-group">
+        <label for="computerName">Computer Name</label>
+        <input type="text" id="computerName" placeholder="My DotlyOS Computer" maxlength="32">
+        <div class="input-hint">Name your computer for network identification</div>
+      </div>
+
+      <div class="form-group">
+        <label for="region">Region</label>
+        <select id="region">
+          <option value="">Select your region</option>
+          <option value="US">United States</option>
+          <option value="EU">Europe</option>
+          <option value="AS">Asia</option>
+          <option value="AU">Australia</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="language">Language</label>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(4)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep5()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 6: Network Configuration -->
+    <div class="setup-step" id="step6">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 27%;"></div>
+      </div>
+      <h1>Network Setup</h1>
+      <p class="subtitle">Configure your network connection</p>
+
+      <div class="error-message" id="error6"></div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="wifiConnect" checked>
+        <label for="wifiConnect">Connect to WiFi Network</label>
+      </div>
+
+      <div class="form-group" style="margin-top: 15px;">
+        <label for="networkName">Network SSID</label>
+        <input type="text" id="networkName" placeholder="Network name" maxlength="32">
+      </div>
+
+      <div class="form-group">
+        <label for="networkPassword">Password</label>
+        <input type="password" id="networkPassword" placeholder="Network password">
+      </div>
+
+      <div class="checkbox-group" style="margin-top: 15px;">
+        <input type="checkbox" id="autoConnect" checked>
+        <label for="autoConnect">Connect automatically on startup</label>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(5)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep6()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 7: Security & Privacy -->
+    <div class="setup-step" id="step7">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 32%;"></div>
+      </div>
+      <h1>Security Settings</h1>
+      <p class="subtitle">Choose your security preferences</p>
+
+      <div class="error-message" id="error7"></div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="enableFirewall" checked>
+        <label for="enableFirewall">Enable Built-in Firewall</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="enableAutoUpdates" checked>
+        <label for="enableAutoUpdates">Enable Automatic Security Updates</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="enableBackup" checked>
+        <label for="enableBackup">Enable Automatic Local Backup</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="enableTelemetry">
+        <label for="enableTelemetry">Send usage data to improve DotlyOS (optional)</label>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label for="backupLocation">Backup Location</label>
+        <select id="backupLocation">
+          <option value="local">Local Storage</option>
+          <option value="cloud">Cloud Storage</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(6)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep7()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 8: Privacy Options -->
+    <div class="setup-step" id="step8">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 36%;"></div>
+      </div>
+      <h1>Privacy Settings</h1>
+      <p class="subtitle">Control how DotlyOS handles your data</p>
+
+      <div class="error-message" id="error8"></div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="searchHistory" checked>
+        <label for="searchHistory">Allow search history tracking</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="personalization" checked>
+        <label for="personalization">Personalize recommendations based on usage</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="locationServices">
+        <label for="locationServices">Enable Location Services</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="appPermissions" checked>
+        <label for="appPermissions">Require confirmation for app permissions</label>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label for="privacyLevel">Privacy Level</label>
+        <select id="privacyLevel">
+          <option value="high">High - Minimal data collection</option>
+          <option value="medium" selected>Medium - Standard protection</option>
+          <option value="low">Low - Full features enabled</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(7)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep8()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 9: Disk & Storage -->
+    <div class="setup-step" id="step9">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 41%;"></div>
+      </div>
+      <h1>Disk Configuration</h1>
+      <p class="subtitle">Initializing and partitioning storage</p>
+
+      <div class="error-message" id="error9"></div>
+
+      <div class="system-info-box">
+        <p><strong>Detected Storage:</strong> 256 GB SSD</p>
+        <p><strong>Available Space:</strong> 256 GB</p>
+        <p><strong>Partition Scheme:</strong> GPT</p>
+      </div>
+
+      <div class="form-group">
+        <label for="partitionSize">System Partition Size (GB)</label>
+        <input type="number" id="partitionSize" value="50" min="30" max="200">
+        <div class="input-hint">Recommended: 50GB for system and applications</div>
+      </div>
+
+      <div class="form-group">
+        <label for="homeSize">Home Partition Size (GB)</label>
+        <input type="number" id="homeSize" value="200" min="50" max="220">
+        <div class="input-hint">Remaining space for user files and documents</div>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="formatDisk" checked>
+        <label for="formatDisk">Format disk (this will erase all existing data)</label>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(8)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep9()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 10: Filesystem Setup -->
+    <div class="setup-step" id="step10">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 45%;"></div>
+      </div>
+      <h1>Filesystem Configuration</h1>
+      <p class="subtitle">Setting up filesystem and directories</p>
+
+      <div class="system-info-box">
+        <p><strong>Filesystem Type:</strong> DotlyFS (ext4-compatible)</p>
+        <p><strong>Block Size:</strong> 4096 bytes</p>
+        <p><strong>System Directory:</strong> /System</p>
+        <p><strong>Home Directory:</strong> /Home</p>
+      </div>
+
+      <div class="form-group">
+        <label for="fsType">Filesystem</label>
+        <select id="fsType">
+          <option value="dotlyfs">DotlyFS (Recommended)</option>
+          <option value="ext4">ext4-compatible</option>
+          <option value="fat32">FAT32</option>
+        </select>
+      </div>
+
+      <div class="info-box" style="margin-top: 15px;">
+        <p>🔧 <strong>Creating directories:</strong> /System, /Home, /var, /tmp, /etc</p>
+        <p>🔐 <strong>Setting permissions:</strong> System read-only, Home read-write</p>
+        <p>💾 <strong>Initializing journal:</strong> Enabled for data protection</p>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(9)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep10()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 11: Bootloader Installation -->
+    <div class="setup-step" id="step11">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 50%;"></div>
+      </div>
+      <h1>Bootloader Setup</h1>
+      <p class="subtitle">Installing DotlyOS bootloader</p>
+
+      <div class="installation-log">
+        <div class="log-line">📝 Preparing bootloader installation...</div>
+        <div class="log-line">✓ Detected boot partition</div>
+        <div class="log-line">✓ Reading boot configuration</div>
+        <div class="log-line">✓ Installing DotlyGRUB 2.0</div>
+        <div class="log-line">✓ Updating boot menu</div>
+        <div class="log-line">✓ Writing bootloader to MBR</div>
+        <div class="log-line">✓ Bootloader installation complete</div>
+      </div>
+
+      <div class="form-group">
+        <label for="bootDevice">Boot Device</label>
+        <select id="bootDevice">
+          <option value="/dev/sda">/dev/sda (Primary)</option>
+          <option value="/dev/sdb">/dev/sdb (Secondary)</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(10)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep11()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 12: System Files Installation -->
+    <div class="setup-step" id="step12">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 55%;"></div>
+      </div>
+      <h1>Installing System Files</h1>
+      <p class="subtitle">Copying kernel and core system files</p>
+
+      <div class="installation-log">
+        <div class="log-line">📦 Copying kernel (v1.2.3)...</div>
+        <div class="log-line">✓ Kernel installed</div>
+        <div class="log-line">✓ Installing init system</div>
+        <div class="log-line">✓ Setting up shell environment</div>
+        <div class="log-line">✓ Configuring system libraries</div>
+        <div class="log-line">✓ Installing core utilities</div>
+        <div class="log-line">✓ System files installation complete</div>
+      </div>
+
+      <div class="progress-info">Estimated time remaining: ~2 minutes</div>
+
+      <div class="btn-group" style="pointer-events: none; opacity: 0.6;">
+        <button class="btn btn-secondary" disabled>Back</button>
+        <button class="btn btn-primary" disabled>Installing...</button>
+      </div>
+    </div>
+
+    <!-- Step 13: Driver Installation -->
+    <div class="setup-step" id="step13">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 59%;"></div>
+      </div>
+      <h1>Installing Drivers</h1>
+      <p class="subtitle">Setting up hardware drivers</p>
+
+      <div class="installation-log">
+        <div class="log-line">🖥️ Detecting hardware...</div>
+        <div class="log-line">✓ GPU Driver (Intel Xe)</div>
+        <div class="log-line">✓ Audio Driver (HD Audio)</div>
+        <div class="log-line">✓ Network Driver (Ethernet)</div>
+        <div class="log-line">✓ Storage Controller Driver</div>
+        <div class="log-line">✓ USB Hub Driver</div>
+        <div class="log-line">✓ Touchpad Driver</div>
+        <div class="log-line">✓ All drivers installed successfully</div>
+      </div>
+
+      <div class="btn-group" style="pointer-events: none; opacity: 0.6;">
+        <button class="btn btn-secondary" disabled>Back</button>
+        <button class="btn btn-primary" disabled>Installing...</button>
+      </div>
+    </div>
+
+    <!-- Step 14: Built-in Applications -->
+    <div class="setup-step" id="step14">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 64%;"></div>
+      </div>
+      <h1>Installing Applications</h1>
+      <p class="subtitle">Setting up built-in productivity apps</p>
+
+      <div class="installation-log">
+        <div class="log-line">📱 Installing File Manager...</div>
+        <div class="log-line">✓ File Manager installed</div>
+        <div class="log-line">✓ Terminal installed</div>
+        <div class="log-line">✓ Calculator installed</div>
+        <div class="log-line">✓ Text Editor installed</div>
+        <div class="log-line">✓ Calendar installed</div>
+        <div class="log-line">✓ Todo List installed</div>
+        <div class="log-line">✓ Music Player installed</div>
+        <div class="log-line">✓ Settings application installed</div>
+        <div class="log-line">✓ All applications ready</div>
+      </div>
+
+      <div class="btn-group" style="pointer-events: none; opacity: 0.6;">
+        <button class="btn btn-secondary" disabled>Back</button>
+        <button class="btn btn-primary" disabled>Installing...</button>
+      </div>
+    </div>
+
+    <!-- Step 15: Desktop Environment -->
+    <div class="setup-step" id="step15">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 68%;"></div>
+      </div>
+      <h1>Desktop Customization</h1>
+      <p class="subtitle">Configure your desktop appearance</p>
+
+      <div class="error-message" id="error15"></div>
+
+      <div class="form-group">
+        <label for="desktopTheme">Desktop Theme</label>
+        <select id="desktopTheme">
+          <option value="light">Light (Default)</option>
+          <option value="dark">Dark</option>
+          <option value="system">System Auto</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="taskbarPosition">Taskbar Position</label>
+        <select id="taskbarPosition">
+          <option value="bottom">Bottom (Recommended)</option>
+          <option value="top">Top</option>
+          <option value="left">Left</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="showClock" checked>
+        <label for="showClock">Show clock on taskbar</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="animationEffects" checked>
+        <label for="animationEffects">Enable animation effects</label>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(14)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep15()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 16: Theme Selection -->
+    <div class="setup-step" id="step16">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 73%;"></div>
+      </div>
+      <h1>Choose a Theme</h1>
+      <p class="subtitle">Personalize your desktop with a color scheme</p>
+
+      <div class="theme-selector">
+        <div class="theme-option" onclick="selectTheme('modern')" style="border: 2px solid #0078d4;">
+          <div class="theme-preview" style="background: linear-gradient(135deg, #0078d4 0%, #107c10 100%);"></div>
+          <p>Modern Blue</p>
+        </div>
+        <div class="theme-option" onclick="selectTheme('ocean')">
+          <div class="theme-preview" style="background: linear-gradient(135deg, #001a4d 0%, #003d7a 100%);"></div>
+          <p>Ocean</p>
+        </div>
+        <div class="theme-option" onclick="selectTheme('forest')">
+          <div class="theme-preview" style="background: linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%);"></div>
+          <p>Forest</p>
+        </div>
+        <div class="theme-option" onclick="selectTheme('sunset')">
+          <div class="theme-preview" style="background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);"></div>
+          <p>Sunset</p>
+        </div>
+        <div class="theme-option" onclick="selectTheme('midnight')">
+          <div class="theme-preview" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);"></div>
+          <p>Midnight</p>
+        </div>
+        <div class="theme-option" onclick="selectTheme('lavender')">
+          <div class="theme-preview" style="background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);"></div>
+          <p>Lavender</p>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-top: 30px;">
+        <button class="btn btn-secondary" onclick="goToStep(15)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep16()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 17: Wallpaper Selection -->
+    <div class="setup-step" id="step17">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 77%;"></div>
+      </div>
+      <h1>Choose Wallpaper</h1>
+      <p class="subtitle">Select a wallpaper for your desktop</p>
+
+      <div class="wallpaper-selector">
+        <div class="wallpaper-option" onclick="selectWallpaper('gradient1')" style="border: 2px solid #0078d4;">
+          <div class="wallpaper-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+          <p>Purple Dreams</p>
+        </div>
+        <div class="wallpaper-option" onclick="selectWallpaper('gradient2')">
+          <div class="wallpaper-preview" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+          <p>Pink Vibes</p>
+        </div>
+        <div class="wallpaper-option" onclick="selectWallpaper('gradient3')">
+          <div class="wallpaper-preview" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+          <p>Cyber</p>
+        </div>
+        <div class="wallpaper-option" onclick="selectWallpaper('gradient4')">
+          <div class="wallpaper-preview" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+          <p>Mint</p>
+        </div>
+        <div class="wallpaper-option" onclick="selectWallpaper('gradient5')">
+          <div class="wallpaper-preview" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+          <p>Sunset Wave</p>
+        </div>
+        <div class="wallpaper-option" onclick="selectWallpaper('gradient6')">
+          <div class="wallpaper-preview" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+          <p>Aurora</p>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-top: 30px;">
+        <button class="btn btn-secondary" onclick="goToStep(16)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep17()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 18: System Preferences -->
+    <div class="setup-step" id="step18">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 82%;"></div>
+      </div>
+      <h1>System Preferences</h1>
+      <p class="subtitle">Final system configuration</p>
+
+      <div class="form-group">
+        <label for="screenBrightness">Screen Brightness</label>
+        <input type="range" id="screenBrightness" min="20" max="100" value="80" style="width: 100%;">
+        <div class="input-hint" id="brightnessValue">80%</div>
+      </div>
+
+      <div class="form-group">
+        <label for="screenTimeout">Screen Timeout (minutes)</label>
+        <select id="screenTimeout">
+          <option value="5">5 minutes</option>
+          <option value="10">10 minutes</option>
+          <option value="15" selected>15 minutes</option>
+          <option value="30">30 minutes</option>
+          <option value="never">Never</option>
+        </select>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="enableSleep" checked>
+        <label for="enableSleep">Enable sleep mode</label>
+      </div>
+
+      <div class="form-group">
+        <label for="timezone">Timezone</label>
+        <select id="timezone">
+          <option value="UTC">UTC (Coordinated Universal Time)</option>
+          <option value="EST">EST (Eastern Standard Time)</option>
+          <option value="CST">CST (Central Standard Time)</option>
+          <option value="MST">MST (Mountain Standard Time)</option>
+          <option value="PST" selected>PST (Pacific Standard Time)</option>
+          <option value="GMT">GMT (Greenwich Mean Time)</option>
+          <option value="CET">CET (Central European Time)</option>
+          <option value="JST">JST (Japan Standard Time)</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(17)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep18()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 19: Default Applications -->
+    <div class="setup-step" id="step19">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 86%;"></div>
+      </div>
+      <h1>Default Applications</h1>
+      <p class="subtitle">Choose default apps for common tasks</p>
+
+      <div class="form-group">
+        <label for="defaultBrowser">Web Browser</label>
+        <select id="defaultBrowser">
+          <option value="dotly-browser" selected>DotlyBrowser</option>
+          <option value="chromium">Chromium</option>
+          <option value="firefox">Firefox</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="defaultEditor">Text Editor</label>
+        <select id="defaultEditor">
+          <option value="dotly-editor" selected>DotlyEdit</option>
+          <option value="vim">Vim</option>
+          <option value="nano">Nano</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="defaultTerminal">Terminal Emulator</label>
+        <select id="defaultTerminal">
+          <option value="dotly-terminal" selected>DotlyTerminal</option>
+          <option value="bash">Bash Shell</option>
+          <option value="zsh">Zsh Shell</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="defaultMedia">Media Player</label>
+        <select id="defaultMedia">
+          <option value="dotly-media" selected>DotlyMedia</option>
+          <option value="vlc">VLC Media Player</option>
+          <option value="mpv">MPV</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(18)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep19()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 20: User Account Verification -->
+    <div class="setup-step" id="step20">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 91%;"></div>
+      </div>
+      <h1>Account Verification</h1>
+      <p class="subtitle">Confirm your account details</p>
+
+      <div class="error-message" id="error20"></div>
+
+      <div class="verification-box">
+        <h3>Account Information</h3>
+        <p><strong>Username:</strong> <span id="verifyUsername">-</span></p>
+        <p><strong>Full Name:</strong> <span id="verifyFullname">-</span></p>
+        <p><strong>Email:</strong> <span id="verifyEmail">-</span></p>
+        <p><strong>Computer Name:</strong> <span id="verifyComputerName">-</span></p>
+        <p><strong>Region:</strong> <span id="verifyRegion">-</span></p>
+        <p><strong>Language:</strong> <span id="verifyLanguage">-</span></p>
+        <p><strong>Security:</strong> <span id="verifySecurity">Firewall Enabled</span></p>
+      </div>
+
+      <div class="checkbox-group" style="margin-top: 20px;">
+        <input type="checkbox" id="confirmDetails" checked>
+        <label for="confirmDetails">I confirm that all details are correct</label>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToStep(19)">Back</button>
+        <button class="btn btn-primary" onclick="validateStep20()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 21: Installation Complete -->
+    <div class="setup-step" id="step21">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 95%;"></div>
+      </div>
+      <h1>Installation Complete</h1>
+      <p class="subtitle">DotlyOS is ready to use</p>
+
+      <div class="completion-message">
+        <div class="completion-icon">✨</div>
+        <h2>Welcome to DotlyOS!</h2>
+        <p>Your system has been successfully configured and is ready to use.</p>
+        <p style="font-size: 0.9em; opacity: 0.8;">Click "Start Using DotlyOS" to boot into your new operating system.</p>
+      </div>
 
       <div class="feature-list">
         <div class="feature-item">
-          <span class="feature-icon">👤</span>
-          <span id="confirmUsername">User Account Created</span>
+          <span class="feature-icon">✅</span>
+          <span id="finalUsername">Account created</span>
         </div>
         <div class="feature-item">
-          <span class="feature-icon">🔐</span>
-          <span>Admin Password Secured</span>
+          <span class="feature-icon">✅</span>
+          <span>System initialized</span>
         </div>
         <div class="feature-item">
-          <span class="feature-icon">🎯</span>
-          <span>Ready to explore DotlyOS</span>
+          <span class="feature-icon">✅</span>
+          <span>Applications installed</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span>Security enabled</span>
         </div>
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-primary" onclick="completeSetup()">Enter DotlyOS</button>
+        <button class="btn btn-primary" onclick="completeSetup()" style="width: 100%;">Start Using DotlyOS</button>
+      </div>
+    </div>
+
+    <!-- Step 22: Loading -->
+    <div class="setup-step" id="step22">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 100%;"></div>
+      </div>
+      <div class="logo">⚙️</div>
+      <h1>Initializing System</h1>
+      <p class="subtitle">Booting into DotlyOS...</p>
+
+      <div class="loading-spinner"></div>
+
+      <div class="loading-messages" id="loadingMessages">
+        <div class="log-line">Loading kernel modules...</div>
       </div>
     </div>
   </div>
@@ -439,6 +1360,28 @@ let setupData = {
 function goToStep(step) {
   document.querySelectorAll('.setup-step').forEach(el => el.classList.remove('active'));
   document.getElementById('step' + step).classList.add('active');
+  
+  // Populate verification data for step 20
+  if (step === 20) {
+    document.getElementById('verifyUsername').textContent = setupData.username || '-';
+    document.getElementById('verifyFullname').textContent = setupData.fullname || setupData.username || '-';
+    document.getElementById('verifyEmail').textContent = setupData.email || '-';
+    document.getElementById('verifyComputerName').textContent = setupData.computerName || '-';
+    document.getElementById('verifyRegion').textContent = setupData.region || '-';
+    document.getElementById('verifyLanguage').textContent = setupData.language || '-';
+  }
+  
+  // Auto-progress for installation steps (12-14 and 21-22)
+  if (step === 12 || step === 13 || step === 14) {
+    setTimeout(() => goToStep(step + 1), 3000);
+  } else if (step === 21) {
+    // Populate loading messages and auto-progress
+    updateLoadingMessages();
+    setTimeout(() => goToStep(22), 2000);
+  } else if (step === 22) {
+    // Final loading before redirect
+    setTimeout(() => completeSetup(), 2500);
+  }
 }
 
 function showError(step, message) {
@@ -538,8 +1481,152 @@ function validateStep3() {
   }
 
   setupData.adminPass = adminPass;
-  document.getElementById('confirmUsername').textContent = `Welcome, ${setupData.fullname || setupData.username}!`;
   goToStep(4);
+}
+
+function validateStep4() {
+  const acceptLicense = document.getElementById('acceptLicense').checked;
+  if (!acceptLicense) {
+    showError(4, 'You must accept the license to continue');
+    return;
+  }
+  goToStep(5);
+}
+
+function validateStep5() {
+  const computerName = document.getElementById('computerName').value.trim();
+  const region = document.getElementById('region').value;
+  const language = document.getElementById('language').value;
+
+  if (!computerName) {
+    showError(5, 'Computer name is required');
+    return;
+  }
+  if (!region) {
+    showError(5, 'Please select a region');
+    return;
+  }
+
+  setupData.computerName = computerName;
+  setupData.region = region;
+  setupData.language = language;
+  goToStep(6);
+}
+
+function validateStep6() {
+  const networkName = document.getElementById('networkName').value.trim();
+  
+  if (document.getElementById('wifiConnect').checked && !networkName) {
+    showError(6, 'Please enter network SSID');
+    return;
+  }
+
+  setupData.networkName = networkName;
+  goToStep(7);
+}
+
+function validateStep7() {
+  setupData.firewall = document.getElementById('enableFirewall').checked;
+  setupData.autoUpdates = document.getElementById('enableAutoUpdates').checked;
+  setupData.autoBackup = document.getElementById('enableBackup').checked;
+  goToStep(8);
+}
+
+function validateStep8() {
+  setupData.privacyLevel = document.getElementById('privacyLevel').value;
+  goToStep(9);
+}
+
+function validateStep9() {
+  const partitionSize = parseInt(document.getElementById('partitionSize').value);
+  const homeSize = parseInt(document.getElementById('homeSize').value);
+
+  if (partitionSize + homeSize > 256) {
+    showError(9, 'Total partition size exceeds available space');
+    return;
+  }
+
+  setupData.partitionSize = partitionSize;
+  setupData.homeSize = homeSize;
+  goToStep(10);
+}
+
+function validateStep10() {
+  setupData.fsType = document.getElementById('fsType').value;
+  goToStep(11);
+}
+
+function validateStep11() {
+  setupData.bootDevice = document.getElementById('bootDevice').value;
+  goToStep(12);
+}
+
+function validateStep15() {
+  setupData.desktopTheme = document.getElementById('desktopTheme').value;
+  setupData.taskbarPosition = document.getElementById('taskbarPosition').value;
+  goToStep(16);
+}
+
+function validateStep16() {
+  goToStep(17);
+}
+
+function validateStep17() {
+  goToStep(18);
+}
+
+function validateStep18() {
+  setupData.brightness = document.getElementById('screenBrightness').value;
+  setupData.timezone = document.getElementById('timezone').value;
+  goToStep(19);
+}
+
+function validateStep19() {
+  setupData.defaultBrowser = document.getElementById('defaultBrowser').value;
+  setupData.defaultEditor = document.getElementById('defaultEditor').value;
+  goToStep(20);
+}
+
+function validateStep20() {
+  const confirmDetails = document.getElementById('confirmDetails').checked;
+  if (!confirmDetails) {
+    showError(20, 'Please confirm all details are correct');
+    return;
+  }
+
+  // Populate final display
+  document.getElementById('finalUsername').textContent = `Welcome, ${setupData.fullname || setupData.username}!`;
+  
+  goToStep(21);
+}
+
+// Handle automatic steps (12-14)
+function autoProgressStep(targetStep) {
+  // Wait 3 seconds then move to next step
+  setTimeout(() => {
+    goToStep(targetStep);
+  }, 3000);
+}
+
+// Brightness slider update
+document.addEventListener('input', function(e) {
+  if (e.target.id === 'screenBrightness') {
+    document.getElementById('brightnessValue').textContent = e.target.value + '%';
+  }
+});
+
+// Theme selection
+function selectTheme(theme) {
+  document.querySelectorAll('.theme-option').forEach(opt => opt.style.borderColor = 'rgba(255, 255, 255, 0.1)');
+  event.target.closest('.theme-option').style.borderColor = '#0078d4';
+  setupData.selectedTheme = theme;
+}
+
+// Wallpaper selection  
+function selectWallpaper(wallpaper) {
+  document.querySelectorAll('.wallpaper-option').forEach(opt => opt.style.borderColor = 'rgba(255, 255, 255, 0.1)');
+  event.target.closest('.wallpaper-option').style.borderColor = '#0078d4';
+  setupData.selectedWallpaper = wallpaper;
 }
 
 function completeSetup() {
@@ -550,6 +1637,12 @@ function completeSetup() {
     email: setupData.email,
     fullname: setupData.fullname,
     adminPass: setupData.adminPass,
+    computerName: setupData.computerName,
+    region: setupData.region,
+    language: setupData.language,
+    theme: setupData.selectedTheme || 'modern',
+    wallpaper: setupData.selectedWallpaper || 'gradient1',
+    timezone: setupData.timezone,
     created: new Date().toISOString()
   }));
 
@@ -560,10 +1653,34 @@ function completeSetup() {
   // Update the base state with user info
   const state = JSON.parse(localStorage.getItem('dotly_sim_state') || '{}');
   state.greetingName = greetingName;
+  state.theme = setupData.selectedTheme || 'modern';
+  state.wallpaper = setupData.selectedWallpaper || 'gradient1';
   localStorage.setItem('dotly_sim_state', JSON.stringify(state));
 
   // Redirect to main OS
   window.location.href = 'index.html';
+}
+
+function updateLoadingMessages() {
+  const messages = [
+    'Loading kernel modules...',
+    'Initializing file system...',
+    'Starting system services...',
+    'Loading desktop environment...',
+    'Applying user preferences...',
+    'Finalizing boot sequence...'
+  ];
+  
+  const container = document.getElementById('loadingMessages');
+  messages.forEach((msg, idx) => {
+    setTimeout(() => {
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.textContent = msg;
+      container.appendChild(line);
+      container.scrollTop = container.scrollHeight;
+    }, idx * 300);
+  });
 }
 
 // Prevent back button during setup

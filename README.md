@@ -52,20 +52,51 @@ Setup Wizard (New Users) → Lock Screen → Desktop
 
 ## ✨ New Features: First-Time Setup Experience
 
-### DotlyOS Setup Wizard
+### DotlyOS Setup Wizard (22-Step Installation)
 **For New Users:**
-When you launch DotlyOS for the first time, you'll be guided through a 4-step setup process:
+When you launch DotlyOS for the first time, you'll be guided through an authentic 22-step OS installation process:
 
-1. **Welcome Screen** - Introduction to DotlyOS features
-2. **Account Creation** - Create your DotlyOS account with:
-   - Username (3-30 characters)
-   - Email address (for recovery)
-   - Full name (optional)
-3. **Admin Password** - Secure your system with:
-   - Strong password requirements (8+ chars, uppercase, lowercase, numbers)
-   - Real-time password strength indicator
-   - Password confirmation
-4. **Confirmation** - Review your setup and enter the OS
+**Phase 1: Account & Licensing (Steps 1-4)**
+1. **Welcome** - Introduction to DotlyOS features and capabilities
+2. **Account Creation** - Create your DotlyOS user account with username, email, and full name
+3. **Admin Password** - Set a secure admin password (8+ chars, uppercase, lowercase, numbers)
+4. **License Agreement** - Review and accept the DotlyOS End User License Agreement
+
+**Phase 2: System Configuration (Steps 5-11)**
+5. **System Information** - Name your computer, select region and language
+6. **Network Setup** - Configure WiFi connection and network settings
+7. **Security Settings** - Enable firewall, automatic updates, and backup preferences
+8. **Privacy Options** - Configure privacy level, location services, and data collection
+9. **Disk Configuration** - Partition storage (system vs. home directories)
+10. **Filesystem Setup** - Configure DotlyFS with partition layout and permissions
+11. **Bootloader Installation** - Install and configure DotlyGRUB bootloader
+
+**Phase 3: Installation (Steps 12-14 - Auto-progressing)**
+12. **System Files Installation** - Copying kernel and core system files
+13. **Driver Installation** - Installing hardware drivers (GPU, audio, network, storage)
+14. **Built-in Applications** - Installing productivity apps and system tools
+
+**Phase 4: Customization (Steps 15-19)**
+15. **Desktop Customization** - Choose theme, taskbar position, and visual effects
+16. **Theme Selection** - Pick from 6 color schemes (Modern Blue, Ocean, Forest, etc.)
+17. **Wallpaper Selection** - Choose from 6 beautiful gradient wallpapers
+18. **System Preferences** - Set brightness, screen timeout, sleep settings, timezone
+19. **Default Applications** - Configure default browser, editor, terminal, and media player
+
+**Phase 5: Verification & Boot (Steps 20-22)**
+20. **Account Verification** - Confirm all system settings and account details
+21. **Installation Complete** - Final confirmation screen before boot
+22. **System Boot** - Loading screen with boot animation, then launches into desktop
+
+**Key Features:**
+- 🔐 Strong password validation with real-time strength indicator
+- 📋 License agreement acceptance required
+- 🖥️ Realistic system installation with simulated driver and file installation
+- 🎨 7 customization options (theme, wallpaper, preferences)
+- ⚙️ System configuration for disk partitioning and network setup
+- 📊 Real-time progress display throughout installation
+- 🔄 Auto-progressing installation stages (steps 12-14)
+- ✅ Account verification before final boot
 
 **For Returning Users:**
 Your saved credentials and settings will be remembered. Access account information in Settings > Account Information.

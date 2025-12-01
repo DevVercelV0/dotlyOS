@@ -104,6 +104,49 @@ function updateDisplay() {
   terminal.scrollTop = terminal.scrollHeight;
 }
 
+async function showProgressBar() {
+  const progressText = 'Installing DotlyOS...';
+  text += progressText + '\n';
+  updateDisplay();
+  
+  const progressSteps = [
+    'Formatting system drive...',
+    'Copying system files...',
+    'Installing bootloader...',
+    'Configuring kernel...',
+    'Setting up drivers...',
+    'Installing shell...',
+    'Configuring network...',
+    'Finalizing installation...',
+    'Booting into setup wizard...'
+  ];
+  
+  for (let i = 0; i <= 100; i += 10) {
+    const barLength = 40;
+    const filled = Math.floor((barLength * i) / 100);
+    const bar = '[' + '█'.repeat(filled) + '░'.repeat(barLength - filled) + '] ' + i + '%';
+    
+    text = text.split('\n').slice(0, -1).join('\n') + '\n' + bar;
+    
+    if (i < progressSteps.length * 10) {
+      text += '\n' + progressSteps[Math.floor(i / 10)];
+    }
+    
+    updateDisplay();
+    await new Promise(r => setTimeout(r, 400));
+  }
+  
+  await new Promise(r => setTimeout(r, 800));
+  
+  // Redirect to setup with fresh install flag
+  localStorage.removeItem('dotly_setup_complete');
+  localStorage.removeItem('dotly_user');
+  localStorage.removeItem('dotly_boot_completed');
+  localStorage.removeItem('dotly_seen_about');
+  
+  window.location.href = 'setup.html?reinstall=true';
+}
+
 function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
@@ -156,16 +199,8 @@ async function insertBootdrive() {
   await typeText('Booting to DotlyOS Setup...\n\n', 'success', 40);
   await new Promise(r => setTimeout(r, 1000));
   
-  // Redirect to setup with fresh install flag
-  localStorage.removeItem('dotly_setup_complete');
-  localStorage.removeItem('dotly_user');
-  localStorage.removeItem('dotly_boot_completed');
-  localStorage.removeItem('dotly_seen_about');
-  
-  await typeText('Launching Setup Wizard...\n', 'info', 30);
-  await new Promise(r => setTimeout(r, 500));
-  
-  window.location.href = 'setup.html';
+  // Show progress bar
+  await showProgressBar();
 }
 
 document.addEventListener('keydown', (e) => {
