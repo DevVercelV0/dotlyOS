@@ -388,6 +388,208 @@ html, body {
 .recovery-button:active {
   transform: translateY(1px);
 }
+
+/* CPU Temperature Monitor */
+#cpuMonitor {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0000aa 0%, #000055 100%);
+  color: #ffff55;
+  display: none;
+  flex-direction: column;
+  padding: 40px;
+  z-index: 10004;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-y: auto;
+}
+
+#cpuMonitor.show {
+  display: flex;
+}
+
+.cpu-header {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.cpu-display {
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid #ffff55;
+  padding: 30px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.cpu-temp-large {
+  font-size: 48px;
+  font-weight: bold;
+  color: #00ff00;
+  margin-bottom: 15px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 3px;
+}
+
+.cpu-temp-large.warning {
+  color: #ffff00;
+  text-shadow: 0 0 10px #ffff00;
+}
+
+.cpu-temp-large.critical {
+  color: #ff5555;
+  text-shadow: 0 0 15px #ff5555;
+  animation: cpuAlert 0.5s infinite;
+}
+
+@keyframes cpuAlert {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.cpu-status {
+  font-size: 16px;
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+.cpu-status.stable {
+  color: #00ff00;
+}
+
+.cpu-status.warning {
+  color: #ffff00;
+}
+
+.cpu-status.critical {
+  color: #ff5555;
+}
+
+.cpu-controls {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #ffff55;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.cpu-control-label {
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.cpu-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cpu-slider {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #333;
+  border: 1px solid #ffff55;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+.cpu-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffff55;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  transition: all 0.2s;
+}
+
+.cpu-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 10px #ffff55;
+  transform: scale(1.2);
+}
+
+.cpu-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffff55;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  transition: all 0.2s;
+}
+
+.cpu-slider::-moz-range-thumb:hover {
+  box-shadow: 0 0 10px #ffff55;
+  transform: scale(1.2);
+}
+
+.cpu-value {
+  min-width: 80px;
+  text-align: right;
+  color: #00ff00;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.cpu-info {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #ffff55;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.cpu-info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 85, 0.2);
+}
+
+.cpu-info-item:last-child {
+  border-bottom: none;
+}
+
+.cpu-info-label {
+  color: #ffffff;
+}
+
+.cpu-info-value {
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+}
+
+.cpu-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cpu-button {
+  background: #000055;
+  color: #ffff55;
+  border: 2px solid #ffff55;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.cpu-button:hover {
+  background: #ffff55;
+  color: #0000aa;
+}
+
+.cpu-button:active {
+  transform: translateY(1px);
+}
 </style>
 </head>
 <body>
@@ -553,15 +755,19 @@ html, body {
       <div class="recovery-description">Boot with minimal drivers and services</div>
     </div>
     <div class="recovery-item" onclick="selectRecoveryTool(5)">
-      <div><span class="recovery-shortcut">[6]</span> Command Prompt</div>
-      <div class="recovery-description">Open advanced command-line interface</div>
+      <div><span class="recovery-shortcut">[6]</span> CPU Temperature Monitor</div>
+      <div class="recovery-description">Monitor and simulate CPU temperature and stability</div>
     </div>
     <div class="recovery-item" onclick="selectRecoveryTool(6)">
-      <div><span class="recovery-shortcut">[7]</span> Clear LocalStorage</div>
-      <div class="recovery-description">Clear all saved data and settings</div>
+      <div><span class="recovery-shortcut">[7]</span> Command Prompt</div>
+      <div class="recovery-description">Open advanced command-line interface</div>
     </div>
     <div class="recovery-item" onclick="selectRecoveryTool(7)">
-      <div><span class="recovery-shortcut">[8]</span> Verify File System</div>
+      <div><span class="recovery-shortcut">[8]</span> Clear LocalStorage</div>
+      <div class="recovery-description">Clear all saved data and settings</div>
+    </div>
+    <div class="recovery-item" onclick="selectRecoveryTool(8)">
+      <div><span class="recovery-shortcut">[9]</span> Verify File System</div>
       <div class="recovery-description">Check integrity of system files</div>
     </div>
   </div>
@@ -576,11 +782,59 @@ html, body {
   </div>
 </div>
 
+<div id="cpuMonitor">
+  <div class="cpu-header">▌▌ CPU TEMPERATURE MONITOR ▌▌</div>
+  
+  <div class="cpu-display">
+    <div class="cpu-temp-large" id="cpuTempDisplay">45°C</div>
+    <div class="cpu-status stable" id="cpuStatusDisplay">● STABLE - System Operating Normally</div>
+  </div>
+  
+  <div class="cpu-controls">
+    <div class="cpu-control-label">CPU Temperature Control (Simulation)</div>
+    <div class="cpu-slider-container">
+      <span style="color: #00ff00; font-weight: bold; min-width: 40px;">30°C</span>
+      <input type="range" id="cpuSlider" class="cpu-slider" min="30" max="120" value="45">
+      <span style="color: #ff5555; font-weight: bold; min-width: 40px;">120°C</span>
+      <div class="cpu-value" id="cpuSliderValue">45°C</div>
+    </div>
+  </div>
+  
+  <div class="cpu-info">
+    <div class="cpu-info-item">
+      <span class="cpu-info-label">Current Temperature:</span>
+      <span class="cpu-info-value" id="cpuCurrentTemp">45°C</span>
+    </div>
+    <div class="cpu-info-item">
+      <span class="cpu-info-label">CPU Usage:</span>
+      <span class="cpu-info-value" id="cpuUsage">12%</span>
+    </div>
+    <div class="cpu-info-item">
+      <span class="cpu-info-label">Throttling Status:</span>
+      <span class="cpu-info-value" id="cpuThrottle">Disabled</span>
+    </div>
+    <div class="cpu-info-item">
+      <span class="cpu-info-label">System Status:</span>
+      <span class="cpu-info-value" id="cpuSystemStatus">NORMAL</span>
+    </div>
+    <div class="cpu-info-item">
+      <span class="cpu-info-label">Fan Speed:</span>
+      <span class="cpu-info-value" id="cpuFanSpeed">2400 RPM</span>
+    </div>
+  </div>
+  
+  <div class="cpu-actions">
+    <button class="cpu-button" onclick="resetCpuTemp()">Reset Temperature</button>
+    <button class="cpu-button" onclick="exitCpuMonitor()">Back (ESC)</button>
+  </div>
+</div>
+
 <script>
 let bootPhase = 'initial';
 let terminalOutput = '';
 let hardwareSelected = 1;
 let recoveryToolSelected = 0;
+let currentCpuTemp = 45;
 
 const bootMessages = [
   'DotlyOS Boot Manager v1.0',
@@ -694,7 +948,7 @@ document.addEventListener('keydown', (e) => {
       updateRecoverySelection();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      recoveryToolSelected = Math.min(7, recoveryToolSelected + 1);
+      recoveryToolSelected = Math.min(8, recoveryToolSelected + 1);
       updateRecoverySelection();
     } else if (e.key === 'Enter') {
       e.preventDefault();
@@ -702,6 +956,11 @@ document.addEventListener('keydown', (e) => {
     } else if (e.key === 'Escape') {
       e.preventDefault();
       exitRecovery();
+    }
+  } else if (bootPhase === 'cpumonitor') {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      exitCpuMonitor();
     }
   } else if (bootPhase === 'bios') {
     if (e.key === 'Escape') {
@@ -770,6 +1029,7 @@ function executeRecoveryTool() {
     'Check Disk & Repair',
     'Reset OS',
     'Safe Mode',
+    'CPU Temperature Monitor',
     'Command Prompt',
     'Clear LocalStorage',
     'Verify File System'
@@ -783,7 +1043,13 @@ function executeRecoveryTool() {
       localStorage.clear();
       location.reload();
     }
-  } else if (recoveryToolSelected === 6) {
+  } else if (recoveryToolSelected === 5) {
+    // CPU Temperature Monitor
+    bootPhase = 'cpumonitor';
+    document.getElementById('recoveryTools').classList.remove('show');
+    document.getElementById('cpuMonitor').classList.add('show');
+    initCpuMonitor();
+  } else if (recoveryToolSelected === 7) {
     // Clear LocalStorage
     if (confirm('Clear all saved data and settings?')) {
       localStorage.clear();
@@ -801,6 +1067,89 @@ function exitRecovery() {
   document.getElementById('recoveryTools').classList.remove('show');
   document.getElementById('bootScreen').style.display = 'flex';
 }
+
+function initCpuMonitor() {
+  const slider = document.getElementById('cpuSlider');
+  slider.value = currentCpuTemp;
+  updateCpuDisplay();
+  
+  slider.addEventListener('input', (e) => {
+    currentCpuTemp = parseInt(e.target.value);
+    updateCpuDisplay();
+  });
+}
+
+function updateCpuDisplay() {
+  const tempDisplay = document.getElementById('cpuTempDisplay');
+  const statusDisplay = document.getElementById('cpuStatusDisplay');
+  const currentTemp = document.getElementById('cpuCurrentTemp');
+  const sliderValue = document.getElementById('cpuSliderValue');
+  const cpuUsage = document.getElementById('cpuUsage');
+  const cpuThrottle = document.getElementById('cpuThrottle');
+  const cpuSystemStatus = document.getElementById('cpuSystemStatus');
+  const cpuFanSpeed = document.getElementById('cpuFanSpeed');
+  
+  const temp = currentCpuTemp;
+  
+  // Update display value
+  tempDisplay.textContent = temp + '°C';
+  currentTemp.textContent = temp + '°C';
+  sliderValue.textContent = temp + '°C';
+  
+  // Update CPU usage based on temperature
+  const usage = Math.min(100, Math.max(5, (temp - 30) * 1.5));
+  cpuUsage.textContent = Math.floor(usage) + '%';
+  
+  // Update fan speed
+  const fanSpeed = Math.min(8000, Math.max(1500, (temp - 30) * 60 + 1500));
+  cpuFanSpeed.textContent = Math.floor(fanSpeed) + ' RPM';
+  
+  // Determine status
+  let status = '';
+  let statusClass = '';
+  let throttle = 'Disabled';
+  let systemStatus = 'NORMAL';
+  
+  if (temp < 60) {
+    status = '● STABLE - System Operating Normally';
+    statusClass = 'stable';
+    tempDisplay.className = 'cpu-temp-large';
+  } else if (temp < 80) {
+    status = '⚠ WARM - Operating Normally (Caution)';
+    statusClass = 'warning';
+    tempDisplay.className = 'cpu-temp-large warning';
+  } else if (temp < 95) {
+    status = '⚠ HOT - Throttling May Occur';
+    statusClass = 'warning';
+    tempDisplay.className = 'cpu-temp-large warning';
+    throttle = 'Enabled';
+    systemStatus = 'THROTTLED';
+  } else {
+    status = '🔥 CRITICAL - System Unstable!';
+    statusClass = 'critical';
+    tempDisplay.className = 'cpu-temp-large critical';
+    throttle = 'Enabled';
+    systemStatus = 'CRITICAL ERROR';
+  }
+  
+  statusDisplay.textContent = status;
+  statusDisplay.className = 'cpu-status ' + statusClass;
+  cpuThrottle.textContent = throttle;
+  cpuSystemStatus.textContent = systemStatus;
+}
+
+function resetCpuTemp() {
+  currentCpuTemp = 45;
+  document.getElementById('cpuSlider').value = 45;
+  updateCpuDisplay();
+}
+
+function exitCpuMonitor() {
+  bootPhase = 'recovery';
+  document.getElementById('cpuMonitor').classList.remove('show');
+  document.getElementById('recoveryTools').classList.add('show');
+}
+
 
 </script>
 
