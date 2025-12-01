@@ -94,6 +94,24 @@ i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background
 .lock-error{color:#ff9999;font-size:12px;margin-top:12px;display:none}
 .lock-error.show{display:block}
 
+/* --- Windows-Style Dialog --- */
+#dialogOverlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:9998}
+#dialogOverlay.show{display:flex}
+.win-dialog{background:#f0f0f0;border:2px solid;border-color:#dfdfdf #808080 #808080 #dfdfdf;box-shadow:1px 1px 0 #ffffff inset,-1px -1px 0 #808080 inset;min-width:400px;padding:0;font-family:'MS Sans Serif',Arial,sans-serif;font-size:11px;color:#000}
+.win-dialog-title{background:linear-gradient(to right,#000080,#1084d7);color:#fff;padding:2px 2px 2px 4px;display:flex;align-items:center;justify-content:space-between;height:20px}
+.win-dialog-title-text{flex:1;font-weight:bold;font-size:11px}
+.win-dialog-close{width:16px;height:14px;background:#c0c0c0;border:1px solid;border-color:#dfdfdf #808080 #808080 #dfdfdf;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;color:#000;margin-left:2px}
+.win-dialog-close:active{border-color:#808080 #dfdfdf #dfdfdf #808080}
+.win-dialog-content{padding:12px;display:flex;gap:12px}
+.win-dialog-icon{width:32px;height:32px;flex-shrink:0}
+.win-dialog-icon img{width:32px;height:32px}
+.win-dialog-body{flex:1}
+.win-dialog-message{line-height:1.4;margin-bottom:12px;color:#000}
+.win-dialog-buttons{display:flex;gap:4px;padding:12px;background:#c0c0c0;border-top:1px solid #dfdfdf;justify-content:flex-end}
+.win-btn{background:#c0c0c0;border:2px solid;border-color:#dfdfdf #808080 #808080 #dfdfdf;padding:4px 12px;font-family:'MS Sans Serif',Arial,sans-serif;font-size:11px;cursor:pointer;min-width:50px;text-align:center;color:#000}
+.win-btn:active{border-color:#808080 #dfdfdf #dfdfdf #808080}
+.win-btn:focus{outline:1px dotted #000;outline-offset:-4px}
+
 /* --- Files app --- */
 .files-list{padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .file{border:1px solid var(--border);border-radius:10px;background:#161b25;padding:10px}
@@ -192,7 +210,26 @@ i.red{background:var(--red)}i.yellow{background:var(--yellow)}i.green{background
   </div>
 </div>
 
-<!-- Window templates -->
+<!-- Windows-Style Dialog Overlay -->
+<div id="dialogOverlay">
+  <div class="win-dialog">
+    <div class="win-dialog-title">
+      <span class="win-dialog-title-text" id="dialogTitle">Warning</span>
+      <div class="win-dialog-close" onclick="closeWinDialog()">✕</div>
+    </div>
+    <div class="win-dialog-content">
+      <div class="win-dialog-icon">
+        <img src="https://0f0g5trojctvflvy.public.blob.vercel-storage.com/win32warning.png" alt="Warning">
+      </div>
+      <div class="win-dialog-body">
+        <div class="win-dialog-message" id="dialogMessage">Warning message</div>
+      </div>
+    </div>
+    <div class="win-dialog-buttons" id="dialogButtons">
+      <button class="win-btn" onclick="closeWinDialog()">OK</button>
+    </div>
+  </div>
+</div>
 <template id="tpl-chrome">
   <div class="win" data-name="Chrome">
     <div class="titlebar"><div class="traffic"><i class="red"></i><i class="yellow"></i><i class="green"></i></div><div class="name">Chrome</div></div>
@@ -698,6 +735,15 @@ function renderWallpapers(win){
     <button class="tool" style="width:100%;margin-top:16px;background:#ea4335;color:white" onclick="logoutUser()">Logout</button>
   `;
   win.querySelector('.content').appendChild(accountDiv);
+  
+  // Add demo section
+  const demoDiv=document.createElement('div');
+  demoDiv.style.cssText='margin-top:20px;padding-top:20px;border-top:1px solid var(--border)';
+  demoDiv.innerHTML=`
+    <div class="note">System Notifications Demo</div>
+    <button class="tool" style="width:100%;margin-top:8px;background:#1a73e8;color:white" onclick="showWinDialog('System Alert', 'This is a Windows-style system warning dialog.\n\nYou can use this for notifications!')">Test Warning</button>
+  `;
+  win.querySelector('.content').appendChild(demoDiv);
 }
 
 function logoutUser(){
@@ -884,6 +930,59 @@ document.addEventListener('click',e=>{
   }
   if(act==='newtab'){
     const w=openWin('tpl-chrome'); w.querySelector('iframe').src='about:blank';
+  }
+});
+
+/* ========== Windows-Style Dialog System ========== */
+function playWinSound() {
+  // Windows 8 Exclamation sound using Web Audio API (open-source approximation)
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const now = ctx.currentTime;
+  
+  // Create a simple beep pattern that mimics Windows 8 sound
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  
+  // High frequency beep
+  osc.frequency.setValueAtTime(800, now);
+  osc.frequency.setValueAtTime(600, now + 0.05);
+  gain.gain.setValueAtTime(0.3, now);
+  gain.gain.setValueAtTime(0, now + 0.1);
+  
+  osc.start(now);
+  osc.stop(now + 0.1);
+}
+
+function showWinDialog(title, message, buttons = ['OK']) {
+  playWinSound();
+  
+  document.getElementById('dialogTitle').textContent = title;
+  document.getElementById('dialogMessage').textContent = message;
+  
+  const buttonsDiv = document.getElementById('dialogButtons');
+  buttonsDiv.innerHTML = '';
+  
+  buttons.forEach(btn => {
+    const button = document.createElement('button');
+    button.className = 'win-btn';
+    button.textContent = btn;
+    button.onclick = closeWinDialog;
+    buttonsDiv.appendChild(button);
+  });
+  
+  document.getElementById('dialogOverlay').classList.add('show');
+}
+
+function closeWinDialog() {
+  document.getElementById('dialogOverlay').classList.remove('show');
+}
+
+// Close dialog on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.getElementById('dialogOverlay').classList.contains('show')) {
+    closeWinDialog();
   }
 });
 
